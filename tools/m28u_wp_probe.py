@@ -24,7 +24,7 @@ LIVE = fs.Status(0xFC, 0x00, 0x20)
 
 def main():
     mode, bus = sys.argv[1], int(sys.argv[2])
-    if mode not in ("read", "same-sr") or bus != fs.TARGET_BUS:
+    if mode not in ("read", "same-sr"):
         print(__doc__)
         return 2
     log_dir = fs.ROOT / "build" / "flash-logs"
@@ -37,6 +37,7 @@ def main():
             print(line, file=fh, flush=True)
 
         log(f"log {log_path}")
+        fs.check_monitor(bus)
         with fs.open_isp(bus) as isp:
             flash = fs.Flash(isp, writable=(mode == "same-sr"))
             with fs.isp_session(flash, log):

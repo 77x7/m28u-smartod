@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guarded slot-B SPI writer for the backed-up M28U. Run with python3 -I.
+"""Guarded slot-B SPI writer for the Gigabyte M28U over DDC/ISP. Run with python3 -I.
 
 Chip reference: GigaDevice GD25Q32C Rev. 4.1, Tables 1.0/1.1, §6, §7, §9.7.
 https://download.gigadevice.com/Datasheet/DS-00088-GD25Q32C-Rev4.1.pdf
@@ -21,7 +21,6 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OWNER_ROOT = Path("~/Projects/m28u-smartod")
 BACKUP_NAME = Path("dumps/M28U_flash_backup_2026-12-04.bin")
 BACKUP_SHA = "a12cb3dcf0dec6f95017eb2cfe7503bec3d81dec47e596e7da760bfc6a94fac7"
 FLASH_SIZE = 0x400000
@@ -34,7 +33,9 @@ MARKER_OFFSET = MARKER_ADDR - MARKER_SECTOR
 MARKER = b"\xaa\x55"
 ERASED_SECTOR, ERASED_PAGE = b"\xff" * SECTOR, b"\xff" * PAGE
 JEDEC = bytes.fromhex("C8 40 16")
-TARGET_BUS = 7
+EDID_ADDR = 0x50
+MODEL = b"M28U"
+VERSION_RE = rb"FW :F\d\d[ \x00]+\d{8}"
 
 WIP, WEL, BP, SRP0 = 0x01, 0x02, 0x7C, 0x80
 SRP1, CMP, SUSPENDED = 0x01, 0x40, 0x84
@@ -554,22 +555,67 @@ def verify_slot(flash, image, log):
     return got
 
 
-def read_backup():
-    path = ROOT / BACKUP_NAME
-    if not path.is_file():
-        path = OWNER_ROOT / BACKUP_NAME
-    data = path.read_bytes()
-    if len(data) != FLASH_SIZE or hashlib.sha256(data).hexdigest() != BACKUP_SHA:
-        raise ValueError(f"{path}: does not match the verified 4 MiB M28U backup hash")
+def read_backup(path=None):
+    """Slot B of a full 4 MiB dump. Without PATH, the original unit's hash-pinned backup."""
+    if path is None:
+        path = ROOT / BACKUP_NAME
+        if not path.is_file():
+            raise ValueError("no backup: pass --backup DUMP (your own full 4 MiB dump) or --before SLOT")
+        data = path.read_bytes()
+        if len(data) != FLASH_SIZE or hashlib.sha256(data).hexdigest() != BACKUP_SHA:
+            raise ValueError(f"{path}: does not match the verified 4 MiB M28U backup hash")
+    else:
+        data = Path(path).read_bytes()
+        if len(data) != FLASH_SIZE:
+            raise ValueError(f"{path}: {len(data)} bytes; a full dump is 0x{FLASH_SIZE:X} bytes")
     return data[SLOT_START:SLOT_END]
+
+
+def slot_versions(dump):
+    """Firmware version strings found in slot A and slot B of a full dump, plus the slot-B marker."""
+    import re
+    if len(dump) != FLASH_SIZE:
+        raise ValueError(f"a full dump is 0x{FLASH_SIZE:X} bytes, got 0x{len(dump):X}")
+    found = {}
+    for name, start in (("A", 0), ("B", SLOT_START)):
+        hits = {m.group().replace(b"\x00", b" ").decode("ascii") for m in re.finditer(VERSION_RE, dump[start:start + SLOT_SIZE])}
+        found[name] = sorted(" ".join(h.split()) for h in hits)
+    return found, dump[MARKER_ADDR:MARKER_ADDR + 2]
+
+
+def inspect_output(dump):
+    found, marker = slot_versions(dump)
+    lines = [f"slot A 0x000000: {', '.join(found['A']) or 'no version string'}",
+             f"slot B 0x{SLOT_START:06X}: {', '.join(found['B']) or 'no version string'}",
+             f"slot B marker at 0x{MARKER_ADDR:06X}: {marker.hex(' ').upper()}"
+             + (" (slot A boots slot B)" if marker == MARKER else " (NOT AA 55: slot B is not booted; this tool will refuse)")]
+    lines.append("The OSD Information page should show the slot B version. If it shows slot A's, do not write.")
+    return "\n".join(lines)
+
+
+def awto_scripts():
+    import os
+    for candidate in (os.environ.get("AWTO_DDC"), ROOT / "awto-ddc", ROOT / "tools/awto-ddc"):
+        if candidate and (Path(candidate) / "scripts/i2cbus.py").is_file():
+            return Path(candidate) / "scripts"
+    raise RuntimeError("awto-ddc not found: git clone https://github.com/awto-au/awto-ddc next to this tool "
+                       "or set AWTO_DDC=/path/to/awto-ddc")
+
+
+def check_monitor(bus):
+    """Refuse any bus whose EDID (I2C 0x50) does not name an M28U, before any ISP access."""
+    sys.path.insert(0, str(awto_scripts()))
+    import i2cbus
+    with i2cbus.Bus(bus) as b:
+        edid = b.read(EDID_ADDR, 0, 128)
+    if edid[:8] != bytes.fromhex("00FFFFFFFFFFFF00") or MODEL not in edid:
+        raise RuntimeError(f"I2C bus {bus}: EDID does not name a {MODEL.decode()}; wrong bus?")
+    return edid
 
 
 @contextmanager
 def open_isp(bus):
-    awto = ROOT / "tools/awto-ddc/scripts"
-    if not awto.is_dir():
-        awto = OWNER_ROOT / "tools/awto-ddc/scripts"
-    sys.path.insert(0, str(awto))
+    sys.path.insert(0, str(awto_scripts()))
     import i2cbus
     from rtd_isp_probe import ISP_ADDR, Isp
 
@@ -595,12 +641,16 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     plan_cmd = commands.add_parser("plan", help="show the offline difference and time estimate")
     plan_cmd.add_argument("image", type=Path)
-    plan_cmd.add_argument("--before", type=Path, help="current slot-B image (default: slot B of the verified backup)")
+    plan_cmd.add_argument("--before", type=Path, help="current slot-B image (0x1B0000 bytes)")
+    plan_cmd.add_argument("--backup", type=Path, help="your full 4 MiB dump; its slot B is the current contents")
+    commands.add_parser("inspect", help="show slot versions and the boot marker of a full dump").add_argument(
+        "dump", type=Path)
     commands.add_parser("status", help="read JEDEC and all three status registers").add_argument("bus", type=int)
     write = commands.add_parser("write", help="replace M28U slot B with the requested image")
     write.add_argument("bus", type=int)
     write.add_argument("image", type=Path)
-    write.add_argument("--before", type=Path, help="current slot-B image (default: slot B of the verified backup)")
+    write.add_argument("--before", type=Path, help="current slot-B image (0x1B0000 bytes)")
+    write.add_argument("--backup", type=Path, help="your full 4 MiB dump; its slot B is the current contents")
     write.add_argument("--changed-only", action="store_true",
                        help="pre-check only the sectors to rewrite (slot B already hash-verified as --before)")
     write.add_argument("--i-understand", action="store_true", required=True)
@@ -609,17 +659,21 @@ def main(argv=None):
     check.add_argument("image", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command == "inspect":
+            print(inspect_output(args.dump.read_bytes()))
+            return 0
         image = args.image.read_bytes() if hasattr(args, "image") else None
         before = None
         if args.command in ("plan", "write"):
-            before = read_backup() if args.before is None else args.before.read_bytes()
+            if args.before is not None and args.backup is not None:
+                parser.error("give --before or --backup, not both")
+            before = args.before.read_bytes() if args.before is not None else read_backup(args.backup)
         if args.command in ("plan", "write"):
             plan = plan_output(before, image)
             if args.command == "plan":
                 print(plan)
                 return 0
-        if args.bus != TARGET_BUS:
-            parser.error(f"this unit is on I2C bus {TARGET_BUS}")
+        check_monitor(args.bus)
         if args.command == "resume-check":
             checked_slots(image, image)
 

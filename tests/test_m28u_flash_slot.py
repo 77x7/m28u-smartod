@@ -6,6 +6,7 @@ import io
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 from unittest.mock import patch
 
@@ -241,8 +242,8 @@ class SlotWriterTest(unittest.TestCase):
         ])
 
     def test_requested_image_against_verified_backup_if_present(self):
-        image_path = writer.OWNER_ROOT / "build/M28U_F11_custom_v2.bin"
-        backup_path = writer.OWNER_ROOT / writer.BACKUP_NAME
+        image_path = writer.ROOT / "build/M28U_F11_custom_v2.bin"
+        backup_path = writer.ROOT / writer.BACKUP_NAME
         if not image_path.is_file() or not backup_path.is_file():
             self.skipTest("local offline firmware inputs unavailable")
         full, image = backup_path.read_bytes(), image_path.read_bytes()
@@ -443,7 +444,7 @@ class SlotWriterTest(unittest.TestCase):
                     image_path.write_bytes(self.image)
                     args.append(str(image_path))
                 with patch.object(writer, "open_isp", return_value=contextlib.nullcontext(fake)), \
-                        patch.object(writer, "ROOT", root), patch.object(writer.signal, "signal"):
+                        patch.object(writer, "ROOT", root), patch.object(writer.signal, "signal"), patch.object(writer, "check_monitor"):
                     self.assertEqual(writer.main(args), 0)
                 expected = "matches IMAGE" if command == "resume-check" else "SRP0=0 SRP1=0 CMP=0"
                 self.assertIn(expected, out.getvalue())
@@ -459,7 +460,7 @@ class SlotWriterTest(unittest.TestCase):
             image_path.write_bytes(self.image)
             args = ["write", "7", str(image_path)]
             with patch.object(writer, "open_isp", return_value=contextlib.nullcontext(fake)) as connect, \
-                    patch.object(writer, "ROOT", root), patch.object(writer.signal, "signal"), \
+                    patch.object(writer, "ROOT", root), patch.object(writer.signal, "signal"), patch.object(writer, "check_monitor"), \
                     patch.object(writer, "read_backup", return_value=self.before):
                 with self.assertRaises(SystemExit):
                     writer.main(args)
@@ -480,7 +481,7 @@ class SlotWriterTest(unittest.TestCase):
             (root / "image.bin").write_bytes(self.image)
             (root / "before.bin").write_bytes(self.before)
             with patch.object(writer, "open_isp", return_value=contextlib.nullcontext(fake)), \
-                    patch.object(writer, "ROOT", root), patch.object(writer.signal, "signal"), \
+                    patch.object(writer, "ROOT", root), patch.object(writer.signal, "signal"), patch.object(writer, "check_monitor"), \
                     patch.object(writer, "read_backup", side_effect=AssertionError("backup used")):
                 self.assertEqual(writer.main(["write", "7", str(root / "image.bin"), "--before",
                                               str(root / "before.bin"), "--i-understand"]), 0)
@@ -494,6 +495,48 @@ class SlotWriterTest(unittest.TestCase):
                                               str(root / "image.bin"), "--i-understand"]), 0)
             self.assertEqual(bytes(fake.chip.contents[writer.SLOT_START:writer.SLOT_END]), self.before)
             self.assertEqual(fake.chip.sr, [0xFC, 0x00, 0x20])
+
+    def test_backup_option_uses_slot_b_of_a_full_dump_and_rejects_partial_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dump = Path(tmp) / "dump.bin"
+            dump.write_bytes(self.full)
+            self.assertEqual(writer.read_backup(dump), self.before)
+            dump.write_bytes(self.full[:-1])
+            with self.assertRaises(ValueError):
+                writer.read_backup(dump)
+
+    def test_before_and_backup_together_are_refused_before_bus(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()):
+            root = Path(tmp)
+            for name, data in (("image.bin", self.image), ("before.bin", self.before), ("dump.bin", self.full)):
+                (root / name).write_bytes(data)
+            with patch.object(writer, "open_isp") as connect, patch.object(writer, "check_monitor") as edid:
+                with self.assertRaises(SystemExit):
+                    writer.main(["write", "3", str(root / "image.bin"), "--before", str(root / "before.bin"),
+                                 "--backup", str(root / "dump.bin"), "--i-understand"])
+                connect.assert_not_called()
+                edid.assert_not_called()
+
+    def test_non_m28u_edid_stops_before_isp(self):
+        edid = bytes.fromhex("00FFFFFFFFFFFF00") + b"OTHER MONITOR".ljust(120, b"\0")
+        bus = unittest.mock.MagicMock()
+        bus.__enter__.return_value.read.return_value = edid
+        fake_i2cbus = unittest.mock.MagicMock(Bus=unittest.mock.MagicMock(return_value=bus))
+        with patch.dict(sys.modules, {"i2cbus": fake_i2cbus}), patch.object(writer, "awto_scripts", return_value=Path(".")):
+            with self.assertRaises(RuntimeError):
+                writer.check_monitor(5)
+            bus.__enter__.return_value.read.return_value = edid.replace(b"OTHER MONITOR", b"M28U         ")
+            self.assertEqual(writer.check_monitor(5)[:8], edid[:8])
+
+    def test_inspect_reports_versions_and_marker(self):
+        full = bytearray(self.full)
+        full[0x1000:0x1000 + 17] = b"FW :F08     20220301"[:17]
+        full[writer.SLOT_START + 0x1000:writer.SLOT_START + 0x1014] = b"FW :F11     20221027"
+        out = writer.inspect_output(bytes(full))
+        self.assertIn("slot B 0x200000: FW :F11 20221027", out)
+        self.assertIn("AA 55 (slot A boots slot B)", out)
+        full[writer.MARKER_ADDR:writer.MARKER_ADDR + 2] = b"\xff\xff"
+        self.assertIn("NOT AA 55", writer.inspect_output(bytes(full)))
 
 
 if __name__ == "__main__":

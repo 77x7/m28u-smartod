@@ -11,13 +11,19 @@ reverse engineering the stock F11 firmware. Not affiliated with or endorsed by G
   `GIGABYTE_M28U_F11.bin`). SHA-256 of the .bin: `7784ac12b99d37f91d47baf0616216555a5043ca628ec7e0dad5bb579c1ae71d`.
 - `m28u_smartod_details.zip`: source, patch specs, tools and notes, with a `README.txt`.
 
-Gigabyte's **OSD Sidekick** firmware update (monitor's USB upstream cable connected, pick the .bin) is the official
-way to load a .bin in this format, and the way I expect it to be flashed. To go back, flash Gigabyte's own F11.
+Two ways to flash it:
+
+1. **Linux, over the video cable:** [m28u-ddc-flash](https://github.com/77x7/m28u-ddc-flash). This is how the test
+   unit was flashed. It backs up the whole flash first, checks the layout, compares before erasing, and only writes
+   slot B. About 70 min for the backup, then about 35 min for the write.
+2. **Windows, Gigabyte's OSD Sidekick** firmware update (USB upstream cable connected, pick the .bin). It's the
+   official way to load a .bin in this format, but **untested with this file**.
+
+To go back, flash Gigabyte's own F11 either way.
 
 > **Warning.** Flashing modified monitor firmware can brick the monitor and voids the warranty. This image was built
-> and tested on **one unit**, flashed over DDC with the tools below, **not through OSD Sidekick**, so the OSD Sidekick
-> route is untested with this file. What is known: the image has the same size and layout as Gigabyte's F11, and the
-> F10 mod changed code bytes the same way without any checksum fix-up. Use at your own risk.
+> and tested on **one unit**. What is known about the OSD Sidekick route: the image has the same size and layout as
+> Gigabyte's F11, and the F10 mod changed code bytes the same way without any checksum fix-up. Use at your own risk.
 
 ## What v4 changes
 
@@ -51,33 +57,14 @@ python3 -I -m unittest discover -s tests   # tests that need firmware images in 
 The Smart OD curve lives in `cod/curve.json`; `cod/build.py` regenerates the patch spec from it. `cod/simulate.py`
 runs the patched code in an 8051 simulator (`sdcc-ucsim_51`).
 
-## Flashing over DDC (advanced, Linux)
+## Flash layout
 
-The test unit's 4 MiB flash (GD25Q32C) holds two images: slot A (F08) at 0x000000 and slot B at 0x200000, which slot A
-boots when flash 0x20F8FE = `AA 55`. Slot B already held a community TCON mod; the custom image replaces slot B and
-never touches slot A. **A unit that was never modded may not have this layout.** Check yours with a full read-only dump
-first (`notes/RE_DUALBANK.md`, `notes/RE_BOOTSLOT.md`).
-
-Tools (Linux, `i2c-dev`, monitor on DisplayPort):
-
-- `tools/m28u_isp_dump.py`: read-only flash dump over DDC ISP (I²C 0x4A). About 70 min for 4 MiB.
-- `tools/m28u_flash_slot.py`: writes slot B. Before writing it checks the JEDEC ID, the protection status and the
-  backup file, and `--changed-only` rewrites only the sectors that differ (about 2 minutes). Live write protection is
-  SR1 = 0xFC with WP# held low; the tool raises WP# through the MCU's P3.2 pin while the MCU is halted, then restores
-  everything (`notes/RE_FLASHWP.md`, FINDINGS §13–14).
-- Both need [awto-ddc](https://github.com/awto-au/awto-ddc) checked out at `tools/awto-ddc`.
-
-Unit-specific constants you **must** change for another monitor: `TARGET_BUS` (I²C bus, 7 here) and `BACKUP_NAME` /
-`BACKUP_SHA` in `tools/m28u_flash_slot.py`.
-
-Hard-won gotchas:
-
-- Keep the monitor **awake** during any ISP session. ISP reads return `00` in DPMS standby. If the ISP resume (which
-  resets the scaler) happens while the PC has the monitor powered off, the monitor drops the DisplayPort link and only
-  a button press brings it back. Blank it with a black fullscreen window instead.
-- An NVIDIA I²C adapter needs about 20 ms of pacing between messages; reads run at roughly 1 KB/s.
-
-Recovery: slot A is never written, and clearing the slot B marker makes the monitor boot slot A.
+The test unit's 4 MiB flash (GD25Q32C) holds two images: slot A (F08) at 0x000000 and slot B at 0x200000, which
+slot A boots when flash 0x20F8FE = `AA 55`. The custom image goes into slot B; slot A is never touched. The flashing
+procedure, safety checks and DDC gotchas are documented in
+[m28u-ddc-flash](https://github.com/77x7/m28u-ddc-flash); the tools are also in `tools/` here
+(`m28u_isp_dump.py`, `m28u_flash_slot.py`). The reverse engineering behind them is in `notes/RE_DUALBANK.md`,
+`notes/RE_BOOTSLOT.md` and `notes/RE_FLASHWP.md`.
 
 ## Notes
 

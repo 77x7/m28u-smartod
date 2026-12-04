@@ -15,7 +15,7 @@ Usage:
 """
 import sys
 
-STOCK = "~/Projects/m28u-smartod/firmware/M28U_F11_stock.bin"
+STOCK = str(__import__("pathlib").Path(__file__).resolve().parents[1] / "firmware/M28U_F11_stock.bin")
 B1 = 0x10000
 TABLE = 0xD7B6
 

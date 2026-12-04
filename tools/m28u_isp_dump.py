@@ -5,10 +5,10 @@ Uses awto-ddc's Isp/i2cbus classes (tools/awto-ddc/scripts, NVIDIA-safe pacing).
 registers are ever written:
   0x6F <- 0x80        enter ISP (halts the scaler MCU; screen goes dark)
   0x60/0x61/0x64-66   SPI engine: opcode 0x9F (JEDEC ID) or 0x03 (READ) + address, go
-  0xEE <- 0x02        resume (resets the scaler MCU; monitor reboots)   [--resume only]
+  0xEE <- 0x02        resume (resets the scaler MCU; monitor reboots)   [skipped with --no-resume]
 No erase/program/status-write opcode is ever sent; send_spi() refuses any opcode but 0x03/0x9F.
 
-usage: m28u_isp_dump.py BUS OUT.bin [--start HEX] [--length HEX] [--resume]
+usage: m28u_isp_dump.py BUS OUT.bin [--start HEX] [--length HEX] [--no-resume]
        m28u_isp_dump.py BUS --resume-only
 """
 import argparse
@@ -17,8 +17,9 @@ import sys
 import time
 from pathlib import Path
 
-AWTO = Path(__file__).resolve().parent / "awto-ddc" / "scripts"
-sys.path.insert(0, str(AWTO))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import m28u_flash_slot as fs  # noqa: E402  (awto-ddc lookup and the M28U EDID check)
+sys.path.insert(0, str(fs.awto_scripts()))
 import rtd_proto  # noqa: E402
 import rtd_isp_probe as probe  # noqa: E402
 
@@ -58,10 +59,12 @@ def main():
     ap.add_argument("--start", type=lambda s: int(s, 16), default=0)
     ap.add_argument("--length", type=lambda s: int(s, 16), default=None)
     ap.add_argument("--block", type=int, default=64)
-    ap.add_argument("--resume", action="store_true", help="resume the MCU after the dump")
+    ap.add_argument("--no-resume", action="store_true",
+                    help="leave the MCU halted after the dump (default: resume, the monitor restarts)")
     ap.add_argument("--resume-only", action="store_true")
     a = ap.parse_args()
 
+    fs.check_monitor(a.bus)
     probe.LOG = rtd_proto.setup_logs("m28u_isp_dump").main
     isp = probe.Isp(a.bus)
     if a.resume_only:
@@ -101,7 +104,7 @@ def main():
         print("done 0x%06X-0x%06X in %.0f s sha256 %s" % (a.start, end, time.time() - t0, h.hexdigest()),
               flush=True)
     finally:
-        if a.resume:
+        if not a.no_resume:
             resume(isp)
         else:
             print("monitor left in ISP mode; run --resume-only or power-cycle it", flush=True)
