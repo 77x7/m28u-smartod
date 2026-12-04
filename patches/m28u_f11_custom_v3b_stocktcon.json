@@ -1,0 +1,82 @@
+{
+ "base_sha256": "1ff616f5adcebf5057bd33405709757a68918b3cbfc0fabcad109e8a0a8128d0",
+ "patches": [
+  {
+   "bank": 0,
+   "addr": 57850,
+   "expect": "12 0f ad",
+   "new": "12 fe 38",
+   "why": "Redirect main-loop timer call to the trampoline"
+  },
+  {
+   "bank": 0,
+   "addr": 65080,
+   "expect": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+   "new": "12 0f ad c0 e0 c0 82 c0 83 90 d0 f3 e0 54 07 64 01 70 0a c0 00 90 bf de 12 0d 17 d0 00 d0 83 d0 82 d0 e0 22",
+   "why": "Run stock timer first, then dispatch continuous Smart OD"
+  },
+  {
+   "bank": 20,
+   "addr": 49118,
+   "expect": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+   "new": "c0 d0 c0 f0 c0 01 c0 02 c0 03 c0 04 c0 05 c0 06 c0 07 12 c0 e8 50 03 02 c0 d5 10 af 03 02 c0 d5 12 c0 e8 40 31 44 40 f0 12 c1 3a 40 29 90 30 00 e0 54 8f f9 90 30 05 e0 54 1f fb a3 e0 24 01 fa e4 3b fb 90 30 08 e0 54 3f fd a3 e0 24 01 fc e4 3d fd d2 af 80 05 d2 af 02 c0 d5 eb 70 04 ea 30 e7 4b ed 70 06 ec c3 94 c8 40 42 c0 01 c0 02 c0 03 c0 04 c0 05 12 c1 50 ef 70 2c c3 e8 94 cc e9 94 0d ee 94 08 40 20 c3 e8 94 91 e9 94 60 ee 94 38 50 14 12 c1 7a 40 0f d0 05 d0 04 d0 03 d0 02 d0 01 10 af 0b 80 06 e5 81 24 fb f5 81 02 c0 d5 12 c0 e8 40 40 90 30 00 e0 54 8f 69 70 37 90 30 05 a3 e0 24 01 6a 70 2d 75 82 05 e0 54 1f 34 00 6b 70 22 75 82 09 e0 24 01 6c 70 19 75 82 08 e0 54 3f 34 00 6d 70 0e 12 c1 3a 40 09 90 03 a3 e0 6f 70 02 ee f0 d2 af d0 07 d0 06 d0 05 d0 04 d0 03 d0 02 d0 01 d0 f0 d0 d0 22 90 d0 f3 e0 54 07 b4 01 5d 90 03 a1 e0 54 c8 b4 c8 54 90 d8 db e0 54 03 70 4c 90 d8 e0 e0 b4 03 45 90 d8 60 e0 54 0b b4 01 3c a3 e0 b4 04 37 a3 e0 70 33 90 d5 09 e0 54 f0 70 2b 90 01 58 e0 30 e0 24 90 40 07 e0 54 1f b4 14 1b 90 30 01 e0 20 e0 14 90 30 03 e0 54 f3 70 0c 75 82 02 e0 20 e7 05 30 e5 02 c3 22 d3 22 ea 8c f0 a4 f8 a9 f0 eb 8c f0 a4 29 f9 e4 35 f0 fe ea 8d f0 a4 29 f9 ee 35 f0 fe e4 34 00 ff eb 8d f0 a4 2e fe ef 35 f0 ff 22 90 de 00 e4 93 b4 01 6f 74 03 93 fa 74 01 93 c3 94 02 40 63 b4 07 00 50 5e 23 24 05 93 fb c3 9a 40 55 eb c3 94 41 50 4f 90 03 a3 e0 ff c3 9a 40 3f 75 f0 06 a4 fc ef b5 03 02 80 15 50 35 90 de 12 ec 25 82 f5 82 e5 f0 35 83 f5 83 12 c1 f3 40 1b ef 6a 60 22 90 de 0f ec 25 82 f5 82 e5 f0 35 83 f5 83 12 c1 f3 40 0f ef 14 80 08 ef 04 80 04 ea 80 01 eb fe c3 22 d3 22 e4 93 fd e8 c3 9d a3 e4 93 fd e9 9d a3 e4 93 fd ee 9d 22",
+   "why": "Guard, latch, and update the Smart OD gain"
+  },
+  {
+   "bank": 20,
+   "addr": 56832,
+   "expect": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+   "new": "01 02 3c 00 90 08 ff ff ff ff ff ff ff ff ff ff ff ff a6 1d 14 13 f1 14 ff 5f 11 da fc 11 9e 4a 0f 99 c3 0f 76 a7 0d 9a 07 0e 63 55 0c 9f a3 0c f0 3e 0b d8 7f 0b a0 55 0a 56 8c 0a 4b 8f 09 09 be 09",
+   "why": "Versioned interpolation nodes and their hysteresis thresholds (v3 curve: 60 Hz 0x00 -> 144 Hz 0x08)"
+  },
+  {
+   "bank": 3,
+   "addr": 27990,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu greying helper (XRL A,#5) (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40310,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40477,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40534,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42195,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42231,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42252,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  }
+ ]
+}

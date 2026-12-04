@@ -1,0 +1,80 @@
+F11 TCON verification
+Working directory: ~/Projects/m28u-tcon
+Stock master: c822a048f5ce4d4a519e04c2f8ed6354d2c2301a
+SDCC: 4.6.0 #16555
+uCsim: 0.9.9
+
+$ git merge --no-edit master
+exit 0
+Already up to date.
+
+$ python3 -I patches/tcon_f11/build.py ~/Projects/m28u-smartod/firmware/M28U_F11_stock.bin /tmp/m28u-tcon-f11 /tmp/m28u-tcon-f11/rebuilt.json
+exit 0
++ sdcc-sdcc -mmcs51 --stack-auto --fomit-frame-pointer --opt-code-size -c ~/Projects/m28u-tcon/patches/tcon_f11/code.c
++ sdcc-sdcc -mmcs51 --stack-auto --nostdlib --code-loc 0xe000 -o tcon.ihx entry.rel code.rel
+05:C524    3 bytes
+05:FF00   74 bytes
+14:E000 2014 bytes
+
+$ cmp patches/tcon_f11_v1.json /tmp/m28u-tcon-f11/rebuilt.json
+exit 0
+
+$ python3 -I tools/m28u_fw.py patch ~/Projects/m28u-smartod/firmware/M28U_F11_stock.bin /tmp/m28u-tcon-f11/F11_tcon_v1.bin patches/tcon_f11_v1.json
+exit 0
+  patch[0]  05:C524  3 bytes  Redirect F11 panel-init tail to the bank-05 trampoline
+  patch[1]  05:FF00  74 bytes  Replay the stock write, preserve registers, call bank 14, and return to F11
+  patch[2]  14:E000  2014 bytes  Neutralize all three Novatek TCON LUTs on both AUX ports, including column 17
+sha256: 18c130ea5b268198286f9204a4d1ecf11ea73ee4e70bc68c77142413174770af
+re-verify: only spec ranges changed
+
+$ python3 -I tools/m28u_fw.py verify-patch ~/Projects/m28u-smartod/firmware/M28U_F11_stock.bin /tmp/m28u-tcon-f11/F11_tcon_v1.bin patches/tcon_f11_v1.json
+exit 0
+  patch[0]  05:C524  3 bytes  Redirect F11 panel-init tail to the bank-05 trampoline
+  patch[1]  05:FF00  74 bytes  Replay the stock write, preserve registers, call bank 14, and return to F11
+  patch[2]  14:E000  2014 bytes  Neutralize all three Novatek TCON LUTs on both AUX ports, including column 17
+sha256: 18c130ea5b268198286f9204a4d1ecf11ea73ee4e70bc68c77142413174770af
+verify-patch: OK (output matches spec result exactly)
+
+$ python3 -I patches/tcon_f11/audit.py patches/tcon_f11_v1.json
+exit 0
+14:E41F stack maximum above entry SP: 37 bytes
+14:E4CE stack maximum above entry SP: 43 bytes
+No fixed IRAM operand except read-only IRAM 0x44 and saved R0–R7.
+Payload and wrapper stack bound: 71 bytes above hook SP.
+At guarded hook SP <= 0x7F, at least 57 bytes remain for interrupts.
+
+$ python3 -I patches/tcon_f11/simulate.py /tmp/m28u-tcon-f11/F11_tcon_v1.bin ~/Projects/m28u-smartod/downloads/ex_details/m28u_mod_details/RealNova2/Debug/readBackRam.bin
+exit 0
+Both OUIs match: 708 AUX requests, 1542 TCON byte writes, six complete neutral LUTs, peak SP 0x9A
+One injected NACK: 711 AUX requests, 1543 TCON byte writes, six complete neutral LUTs, peak SP 0x9A
+OUI mismatch on TCON1: no DPCD or TCON writes, peak SP 0x82
+OUI mismatch on TCON2: no DPCD or TCON writes, peak SP 0x82
+Hook SP 0x80: stock write replayed, no AUX requests, peak SP 0x82
+Patched hook returns through stock bank stub in all cases. Max observed growth above hook SP: 67 bytes.
+
+$ python3 -I -m unittest discover -s tests
+exit 1
+FileNotFoundError: [Errno 2] No such file or directory: '~/Projects/m28u-tcon/firmware/M28U_F10_stock_from_gzf.bin'
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.565s
+
+FAILED (errors=1)
+
+$ mkdir -p /tmp/m28u-tcon-f11/repo-tests
+exit 0
+$ ln -s ~/Projects/m28u-tcon/tests /tmp/m28u-tcon-f11/repo-tests/tests
+exit 0
+$ ln -s ~/Projects/m28u-tcon/tools /tmp/m28u-tcon-f11/repo-tests/tools
+exit 0
+$ ln -s ~/Projects/m28u-smartod/firmware /tmp/m28u-tcon-f11/repo-tests/firmware
+exit 0
+$ cd /tmp/m28u-tcon-f11/repo-tests
+exit 0
+$ python3 -I -m unittest discover -s tests
+exit 0
+.......................................
+----------------------------------------------------------------------
+Ran 39 tests in 1.674s
+
+OK

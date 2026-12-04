@@ -1,0 +1,754 @@
+$ sha256sum ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin
+cfdfd5dc5c96208c6f98ca23e444a50f6c4a4cd60c742157df4e1d399c1a4381  ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0 0000 60
+00:0000  0250d6     LJMP 0x50D6
+00:0003  0253fe     LJMP 0x53FE
+00:0006  d23a       SETB 39.2
+00:0008  22         RET
+00:0009  22         RET
+00:000A  ff         MOV R7,A
+00:000B  025542     LJMP 0x5542
+00:000E  ff         MOV R7,A
+00:000F  ff         MOV R7,A
+00:0010  ff         MOV R7,A
+00:0011  ff         MOV R7,A
+00:0012  ff         MOV R7,A
+00:0013  0254e6     LJMP 0x54E6
+00:0016  ff         MOV R7,A
+00:0017  ff         MOV R7,A
+00:0018  ff         MOV R7,A
+00:0019  ff         MOV R7,A
+00:001A  ff         MOV R7,A
+00:001B  02555f     LJMP 0x555F
+00:001E  c0d0       PUSH PSW
+00:0020  75d010     MOV PSW,#0x10
+00:0023  a23a       MOV C,39.2
+00:0025  e4         CLR A
+00:0026  33         RLC A
+00:0027  ff         MOV R7,A
+00:0028  d0d0       POP PSW
+00:002A  22         RET
+00:002B  02538a     LJMP 0x538A
+00:002E  90d5d2     MOV DPTR,#0xD5D2
+00:0031  ef         MOV A,R7
+00:0032  f0         MOVX @DPTR,A
+00:0033  a3         INC DPTR
+00:0034  ed         MOV A,R5
+00:0035  f0         MOVX @DPTR,A
+00:0036  a3         INC DPTR
+00:0037  eb         MOV A,R3
+00:0038  f0         MOVX @DPTR,A
+00:0039  22         RET
+00:003A  ab07       MOV R3,0x07
+00:003C  7dca       MOV R5,#0xCA
+00:003E  7f01       MOV R7,#0x01
+00:0040  02002e     LJMP 0x002E
+00:0043  025181     LJMP 0x5181
+00:0046  ee         MOV A,R6
+00:0047  30e707     JNB ACC.7,0x0051
+00:004A  c3         CLR C
+00:004B  e4         CLR A
+00:004C  9f         SUBB A,R7
+00:004D  ff         MOV R7,A
+00:004E  e4         CLR A
+00:004F  9e         SUBB A,R6
+00:0050  fe         MOV R6,A
+00:0051  22         RET
+00:0052  90d5d5     MOV DPTR,#0xD5D5
+00:0055  ef         MOV A,R7
+00:0056  f0         MOVX @DPTR,A
+00:0057  22         RET
+00:0058  ff         MOV R7,A
+00:0059  ff         MOV R7,A
+00:005A  ff         MOV R7,A
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0 E230 70
+00:E230  54c0       ANL A,#0xC0
+00:E232  128082     LCALL 0x8082
+00:E235  22         RET
+00:E236  12db11     LCALL 0xDB11
+00:E239  12fe33     LCALL 0xFE33
+00:E23C  50f8       JNC 0xE236
+00:E23E  120f9b     LCALL 0x0F9B
+00:E241  12ab57     LCALL 0xAB57
+00:E244  120fa1     LCALL 0x0FA1
+00:E247  120fa7     LCALL 0x0FA7
+00:E24A  120fad     LCALL 0x0FAD
+00:E24D  120fb3     LCALL 0x0FB3
+00:E250  120fb9     LCALL 0x0FB9
+00:E253  120fbf     LCALL 0x0FBF
+00:E256  120fc5     LCALL 0x0FC5
+00:E259  120fcb     LCALL 0x0FCB
+00:E25C  120fd1     LCALL 0x0FD1
+00:E25F  120fd7     LCALL 0x0FD7
+00:E262  12f362     LCALL 0xF362
+00:E265  120fdd     LCALL 0x0FDD
+00:E268  124369     LCALL 0x4369
+00:E26B  120fe3     LCALL 0x0FE3
+00:E26E  80c9       SJMP 0xE239
+00:E270  90c99b     MOV DPTR,#0xC99B
+00:E273  ef         MOV A,R7
+00:E274  f0         MOVX @DPTR,A
+00:E275  12e782     LCALL 0xE782
+00:E278  502e       JNC 0xE2A8
+00:E27A  90c99b     MOV DPTR,#0xC99B
+00:E27D  e0         MOVX A,@DPTR
+00:E27E  ff         MOV R7,A
+00:E27F  c203       CLR 32.3
+00:E281  12dde8     LCALL 0xDDE8
+00:E284  90c99b     MOV DPTR,#0xC99B
+00:E287  e0         MOVX A,@DPTR
+00:E288  ff         MOV R7,A
+00:E289  121b7d     LCALL 0x1B7D
+00:E28C  90c99b     MOV DPTR,#0xC99B
+00:E28F  e0         MOVX A,@DPTR
+00:E290  ff         MOV R7,A
+00:E291  12e6ec     LCALL 0xE6EC
+00:E294  90c99b     MOV DPTR,#0xC99B
+00:E297  e0         MOVX A,@DPTR
+00:E298  bf0105     CJNE R7,#0x01,0xE2A0
+00:E29B  ff         MOV R7,A
+00:E29C  d202       SETB 32.2
+00:E29E  8003       SJMP 0xE2A3
+00:E2A0  ff         MOV R7,A
+00:E2A1  c202       CLR 32.2
+00:E2A3  121b83     LCALL 0x1B83
+00:E2A6  d3         SETB C
+00:E2A7  22         RET
+00:E2A8  c3         CLR C
+00:E2A9  22         RET
+00:E2AA  ef         MOV A,R7
+00:E2AB  14         DEC A
+00:E2AC  6015       JZ 0xE2C3
+00:E2AE  14         DEC A
+00:E2AF  6017       JZ 0xE2C8
+00:E2B1  14         DEC A
+00:E2B2  6019       JZ 0xE2CD
+00:E2B4  14         DEC A
+00:E2B5  601b       JZ 0xE2D2
+00:E2B7  14         DEC A
+00:E2B8  601d       JZ 0xE2D7
+00:E2BA  2405       ADD A,#0x05
+00:E2BC  7023       JNZ 0xE2E1
+00:E2BE  90ffe7     MOV DPTR,#0xFFE7
+00:E2C1  8017       SJMP 0xE2DA
+00:E2C3  90ffe4     MOV DPTR,#0xFFE4
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0 538A 80
+00:538A  c0e0       PUSH ACC
+00:538C  c0f0       PUSH B
+00:538E  c083       PUSH DPH
+00:5390  c082       PUSH DPL
+00:5392  c0d0       PUSH PSW
+00:5394  75d000     MOV PSW,#0x00
+00:5397  c000       PUSH 0x00
+00:5399  c001       PUSH 0x01
+00:539B  c002       PUSH 0x02
+00:539D  c003       PUSH 0x03
+00:539F  c004       PUSH 0x04
+00:53A1  c005       PUSH 0x05
+00:53A3  c006       PUSH 0x06
+00:53A5  c007       PUSH 0x07
+00:53A7  90fff4     MOV DPTR,#0xFFF4
+00:53AA  e0         MOVX A,@DPTR
+00:53AB  90cd47     MOV DPTR,#0xCD47
+00:53AE  f0         MOVX @DPTR,A
+00:53AF  c2cf       CLR 0xC8.7
+00:53B1  90ffeb     MOV DPTR,#0xFFEB
+00:53B4  e0         MOVX A,@DPTR
+00:53B5  547f       ANL A,#0x7F
+00:53B7  4408       ORL A,#0x08
+00:53B9  f0         MOVX @DPTR,A
+00:53BA  d24a       SETB 41.2
+00:53BC  90ffad     MOV DPTR,#0xFFAD
+00:53BF  e0         MOVX A,@DPTR
+00:53C0  5407       ANL A,#0x07
+00:53C2  d3         SETB C
+00:53C3  9404       SUBB A,#0x04
+00:53C5  4007       JC 0x53CE
+00:53C7  90ffea     MOV DPTR,#0xFFEA
+00:53CA  e0         MOVX A,@DPTR
+00:53CB  4440       ORL A,#0x40
+00:53CD  f0         MOVX @DPTR,A
+00:53CE  d24c       SETB 41.4
+00:53D0  052e       INC 0x2E
+00:53D2  e52e       MOV A,0x2E
+00:53D4  7002       JNZ 0x53D8
+00:53D6  052d       INC 0x2D
+00:53D8  120b37     LCALL 0x0B37
+00:53DB  90cd47     MOV DPTR,#0xCD47
+00:53DE  e0         MOVX A,@DPTR
+00:53DF  90fff4     MOV DPTR,#0xFFF4
+00:53E2  f0         MOVX @DPTR,A
+00:53E3  d007       POP 0x07
+00:53E5  d006       POP 0x06
+00:53E7  d005       POP 0x05
+00:53E9  d004       POP 0x04
+00:53EB  d003       POP 0x03
+00:53ED  d002       POP 0x02
+00:53EF  d001       POP 0x01
+00:53F1  d000       POP 0x00
+00:53F3  d0d0       POP PSW
+00:53F5  d082       POP DPL
+00:53F7  d083       POP DPH
+00:53F9  d0f0       POP B
+00:53FB  d0e0       POP ACC
+00:53FD  32         RETI
+00:53FE  c0e0       PUSH ACC
+00:5400  c0f0       PUSH B
+00:5402  c083       PUSH DPH
+00:5404  c082       PUSH DPL
+00:5406  c0d0       PUSH PSW
+00:5408  75d008     MOV PSW,#0x08
+00:540B  90fff4     MOV DPTR,#0xFFF4
+00:540E  e0         MOVX A,@DPTR
+00:540F  90cbe4     MOV DPTR,#0xCBE4
+00:5412  f0         MOVX @DPTR,A
+00:5413  120ed5     LCALL 0x0ED5
+00:5416  ef         MOV A,R7
+00:5417  7036       JNZ 0x544F
+00:5419  120edb     LCALL 0x0EDB
+00:541C  120ee1     LCALL 0x0EE1
+00:541F  120ee7     LCALL 0x0EE7
+00:5422  120eed     LCALL 0x0EED
+00:5425  90d8d4     MOV DPTR,#0xD8D4
+00:5428  e0         MOVX A,@DPTR
+00:5429  c4         SWAP A
+00:542A  540f       ANL A,#0x0F
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x08 CFE6 70
+08:CFE6  e4         CLR A
+08:CFE7  90c99b     MOV DPTR,#0xC99B
+08:CFEA  f0         MOVX @DPTR,A
+08:CFEB  a3         INC DPTR
+08:CFEC  f0         MOVX @DPTR,A
+08:CFED  90c99b     MOV DPTR,#0xC99B
+08:CFF0  f0         MOVX @DPTR,A
+08:CFF1  90c99b     MOV DPTR,#0xC99B
+08:CFF4  e0         MOVX A,@DPTR
+08:CFF5  ff         MOV R7,A
+08:CFF6  c3         CLR C
+08:CFF7  9415       SUBB A,#0x15
+08:CFF9  5062       JNC 0xD05D
+08:CFFB  12fa31     LCALL 0xFA31
+08:CFFE  5055       JNC 0xD055
+08:D000  90c99b     MOV DPTR,#0xC99B
+08:D003  e0         MOVX A,@DPTR
+08:D004  ff         MOV R7,A
+08:D005  12fe14     LCALL 0xFE14
+08:D008  c006       PUSH 0x06
+08:D00A  c007       PUSH 0x07
+08:D00C  12ec96     LCALL 0xEC96
+08:D00F  d005       POP 0x05
+08:D011  d004       POP 0x04
+08:D013  d3         SETB C
+08:D014  ef         MOV A,R7
+08:D015  9d         SUBB A,R5
+08:D016  ee         MOV A,R6
+08:D017  9c         SUBB A,R4
+08:D018  403b       JC 0xD055
+08:D01A  90c99b     MOV DPTR,#0xC99B
+08:D01D  e0         MOVX A,@DPTR
+08:D01E  ff         MOV R7,A
+08:D01F  12fecf     LCALL 0xFECF
+08:D022  90c99c     MOV DPTR,#0xC99C
+08:D025  ef         MOV A,R7
+08:D026  f0         MOVX @DPTR,A
+08:D027  90c99b     MOV DPTR,#0xC99B
+08:D02A  e0         MOVX A,@DPTR
+08:D02B  ff         MOV R7,A
+08:D02C  12fec9     LCALL 0xFEC9
+08:D02F  90c99c     MOV DPTR,#0xC99C
+08:D032  e0         MOVX A,@DPTR
+08:D033  ff         MOV R7,A
+08:D034  c3         CLR C
+08:D035  9428       SUBB A,#0x28
+08:D037  5005       JNC 0xD03E
+08:D039  121343     LCALL 0x1343
+08:D03C  8017       SJMP 0xD055
+08:D03E  90c99c     MOV DPTR,#0xC99C
+08:D041  e0         MOVX A,@DPTR
+08:D042  ff         MOV R7,A
+08:D043  c3         CLR C
+08:D044  9437       SUBB A,#0x37
+08:D046  5005       JNC 0xD04D
+08:D048  12ae61     LCALL 0xAE61
+08:D04B  8008       SJMP 0xD055
+08:D04D  90c99c     MOV DPTR,#0xC99C
+08:D050  e0         MOVX A,@DPTR
+08:D051  ff         MOV R7,A
+08:D052  12a622     LCALL 0xA622
+08:D055  90c99b     MOV DPTR,#0xC99B
+08:D058  e0         MOVX A,@DPTR
+08:D059  04         INC A
+08:D05A  f0         MOVX @DPTR,A
+08:D05B  8094       SJMP 0xCFF1
+08:D05D  22         RET
+08:D05E  122dc5     LCALL 0x2DC5
+08:D061  90cec4     MOV DPTR,#0xCEC4
+08:D064  e0         MOVX A,@DPTR
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x13 C438 12
+13:C438  04         INC A
+13:C439  22         RET
+13:C43A  9003a1     MOV DPTR,#0x03A1
+13:C43D  e0         MOVX A,@DPTR
+13:C43E  54fc       ANL A,#0xFC
+13:C440  22         RET
+13:C441  e0         MOVX A,@DPTR
+13:C442  75f002     MOV B,#0x02
+13:C445  a4         MUL AB
+13:C446  2455       ADD A,#0x55
+13:C448  f582       MOV DPL,A
+13:C44A  e5f0       MOV A,B
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x13 D860 60
+13:D860  f0         MOVX @DPTR,A
+13:D861  e4         CLR A
+13:D862  ff         MOV R7,A
+13:D863  7e04       MOV R6,#0x04
+13:D865  90c9cd     MOV DPTR,#0xC9CD
+13:D868  7403       MOV A,#0x03
+13:D86A  f0         MOVX @DPTR,A
+13:D86B  ef         MOV A,R7
+13:D86C  540f       ANL A,#0x0F
+13:D86E  ff         MOV R7,A
+13:D86F  9003b3     MOV DPTR,#0x03B3
+13:D872  e0         MOVX A,@DPTR
+13:D873  54c0       ANL A,#0xC0
+13:D875  4f         ORL A,R7
+13:D876  f0         MOVX @DPTR,A
+13:D877  ee         MOV A,R6
+13:D878  543f       ANL A,#0x3F
+13:D87A  ff         MOV R7,A
+13:D87B  a3         INC DPTR
+13:D87C  e0         MOVX A,@DPTR
+13:D87D  54c0       ANL A,#0xC0
+13:D87F  4f         ORL A,R7
+13:D880  f0         MOVX @DPTR,A
+13:D881  9003a1     MOV DPTR,#0x03A1
+13:D884  e0         MOVX A,@DPTR
+13:D885  54df       ANL A,#0xDF
+13:D887  4420       ORL A,#0x20
+13:D889  f0         MOVX @DPTR,A
+13:D88A  e0         MOVX A,@DPTR
+13:D88B  54f7       ANL A,#0xF7
+13:D88D  4408       ORL A,#0x08
+13:D88F  f0         MOVX @DPTR,A
+13:D890  7d01       MOV R5,#0x01
+13:D892  e4         CLR A
+13:D893  ff         MOV R7,A
+13:D894  12ef81     LCALL 0xEF81
+13:D897  90c9cd     MOV DPTR,#0xC9CD
+13:D89A  e0         MOVX A,@DPTR
+13:D89B  5407       ANL A,#0x07
+13:D89D  4418       ORL A,#0x18
+13:D89F  ff         MOV R7,A
+13:D8A0  9003a2     MOV DPTR,#0x03A2
+13:D8A3  e0         MOVX A,@DPTR
+13:D8A4  54e0       ANL A,#0xE0
+13:D8A6  4f         ORL A,R7
+13:D8A7  f0         MOVX @DPTR,A
+13:D8A8  9003a4     MOV DPTR,#0x03A4
+13:D8AB  7401       MOV A,#0x01
+13:D8AD  f0         MOVX @DPTR,A
+13:D8AE  22         RET
+13:D8AF  90d8f5     MOV DPTR,#0xD8F5
+13:D8B2  e0         MOVX A,@DPTR
+13:D8B3  b4aa03     CJNE A,#0xAA,0xD8B9
+13:D8B6  7455       MOV A,#0x55
+13:D8B8  f0         MOVX @DPTR,A
+13:D8B9  90cd63     MOV DPTR,#0xCD63
+13:D8BC  7480       MOV A,#0x80
+13:D8BE  f0         MOVX @DPTR,A
+13:D8BF  a3         INC DPTR
+13:D8C0  7401       MOV A,#0x01
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x13 EB50 70
+13:EB50  f0         MOVX @DPTR,A
+13:EB51  90c9ec     MOV DPTR,#0xC9EC
+13:EB54  e0         MOVX A,@DPTR
+13:EB55  ff         MOV R7,A
+13:EB56  22         RET
+13:EB57  ef         MOV A,R7
+13:EB58  6401       XRL A,#0x01
+13:EB5A  7040       JNZ 0xEB9C
+13:EB5C  90d897     MOV DPTR,#0xD897
+13:EB5F  e0         MOVX A,@DPTR
+13:EB60  603a       JZ 0xEB9C
+13:EB62  90d8dc     MOV DPTR,#0xD8DC
+13:EB65  e0         MOVX A,@DPTR
+13:EB66  7018       JNZ 0xEB80
+13:EB68  90d17c     MOV DPTR,#0xD17C
+13:EB6B  e0         MOVX A,@DPTR
+13:EB6C  ff         MOV R7,A
+13:EB6D  6401       XRL A,#0x01
+13:EB6F  6009       JZ 0xEB7A
+13:EB71  ef         MOV A,R7
+13:EB72  6404       XRL A,#0x04
+13:EB74  6004       JZ 0xEB7A
+13:EB76  ef         MOV A,R7
+13:EB77  b40206     CJNE A,#0x02,0xEB80
+13:EB7A  7e00       MOV R6,#0x00
+13:EB7C  7f01       MOV R7,#0x01
+13:EB7E  8004       SJMP 0xEB84
+13:EB80  7e00       MOV R6,#0x00
+13:EB82  7f00       MOV R7,#0x00
+13:EB84  ef         MOV A,R7
+13:EB85  6401       XRL A,#0x01
+13:EB87  4e         ORL A,R6
+13:EB88  700b       JNZ 0xEB95
+13:EB8A  90d898     MOV DPTR,#0xD898
+13:EB8D  04         INC A
+13:EB8E  f0         MOVX @DPTR,A
+13:EB8F  fd         MOV R5,A
+13:EB90  e4         CLR A
+13:EB91  ff         MOV R7,A
+13:EB92  021121     LJMP 0x1121
+13:EB95  12eba1     LCALL 0xEBA1
+13:EB98  44c0       ORL A,#0xC0
+13:EB9A  f0         MOVX @DPTR,A
+13:EB9B  22         RET
+13:EB9C  12eba1     LCALL 0xEBA1
+13:EB9F  f0         MOVX @DPTR,A
+13:EBA0  22         RET
+13:EBA1  e4         CLR A
+13:EBA2  90d898     MOV DPTR,#0xD898
+13:EBA5  f0         MOVX @DPTR,A
+13:EBA6  fd         MOV R5,A
+13:EBA7  ff         MOV R7,A
+13:EBA8  121121     LCALL 0x1121
+13:EBAB  9003a1     MOV DPTR,#0x03A1
+13:EBAE  e0         MOVX A,@DPTR
+13:EBAF  543f       ANL A,#0x3F
+13:EBB1  22         RET
+13:EBB2  122a77     LCALL 0x2A77
+13:EBB5  bf0410     CJNE R7,#0x04,0xEBC8
+13:EBB8  12adcc     LCALL 0xADCC
+13:EBBB  120eb7     LCALL 0x0EB7
+13:EBBE  bf030f     CJNE R7,#0x03,0xEBD0
+13:EBC1  7f02       MOV R7,#0x02
+13:EBC3  122e79     LCALL 0x2E79
+13:EBC6  8008       SJMP 0xEBD0
+13:EBC8  122a77     LCALL 0x2A77
+13:EBCB  ef         MOV A,R7
+13:EBCC  6403       XRL A,#0x03
+13:EBCE  703c       JNZ 0xEC0C
+13:EBD0  122c99     LCALL 0x2C99
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x14 9FF0 60
+14:9FF0  29         ADD A,R1
+14:9FF1  801f       SJMP 0xA012
+14:9FF3  ee         MOV A,R6
+14:9FF4  14         DEC A
+14:9FF5  600e       JZ 0xA005
+14:9FF7  24fe       ADD A,#0xFE
+14:9FF9  600a       JZ 0xA005
+14:9FFB  2403       ADD A,#0x03
+14:9FFD  24fb       ADD A,#0xFB
+14:9FFF  5002       JNC 0xA003
+14:A001  8020       SJMP 0xA023
+14:A003  800d       SJMP 0xA012
+14:A005  8013       SJMP 0xA01A
+14:A007  ee         MOV A,R6
+14:A008  14         DEC A
+14:A009  600f       JZ 0xA01A
+14:A00B  14         DEC A
+14:A00C  6004       JZ 0xA012
+14:A00E  2402       ADD A,#0x02
+14:A010  7011       JNZ 0xA023
+14:A012  9003a1     MOV DPTR,#0x03A1
+14:A015  e0         MOVX A,@DPTR
+14:A016  543f       ANL A,#0x3F
+14:A018  f0         MOVX @DPTR,A
+14:A019  22         RET
+14:A01A  9003a1     MOV DPTR,#0x03A1
+14:A01D  e0         MOVX A,@DPTR
+14:A01E  543f       ANL A,#0x3F
+14:A020  44c0       ORL A,#0xC0
+14:A022  f0         MOVX @DPTR,A
+14:A023  22         RET
+14:A024  90c9c2     MOV DPTR,#0xC9C2
+14:A027  ef         MOV A,R7
+14:A028  f0         MOVX @DPTR,A
+14:A029  c3         CLR C
+14:A02A  9400       SUBB A,#0x00
+14:A02C  4057       JC 0xA085
+14:A02E  e0         MOVX A,@DPTR
+14:A02F  ff         MOV R7,A
+14:A030  d3         SETB C
+14:A031  9409       SUBB A,#0x09
+14:A033  5050       JNC 0xA085
+14:A035  ef         MOV A,R7
+14:A036  75f00b     MOV B,#0x0B
+14:A039  a4         MUL AB
+14:A03A  2450       ADD A,#0x50
+14:A03C  f9         MOV R1,A
+14:A03D  7457       MOV A,#0x57
+14:A03F  35f0       ADDC A,B
+14:A041  fa         MOV R2,A
+14:A042  7bff       MOV R3,#0xFF
+14:A044  78e9       MOV R0,#0xE9
+14:A046  7cd0       MOV R4,#0xD0
+14:A048  7d01       MOV R5,#0x01
+14:A04A  7e00       MOV R6,#0x00
+14:A04C  7f0b       MOV R7,#0x0B
+14:A04E  123759     LCALL 0x3759
+14:A051  90c9c2     MOV DPTR,#0xC9C2
+14:A054  e0         MOVX A,@DPTR
+14:A055  ff         MOV R7,A
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x13 F998 30
+13:F998  f0         MOVX @DPTR,A
+13:F999  22         RET
+13:F99A  f0         MOVX @DPTR,A
+13:F99B  22         RET
+13:F99C  90d898     MOV DPTR,#0xD898
+13:F99F  e0         MOVX A,@DPTR
+13:F9A0  b40102     CJNE A,#0x01,0xF9A5
+13:F9A3  d3         SETB C
+13:F9A4  22         RET
+13:F9A5  9003a1     MOV DPTR,#0x03A1
+13:F9A8  e0         MOVX A,@DPTR
+13:F9A9  54c0       ANL A,#0xC0
+13:F9AB  64c0       XRL A,#0xC0
+13:F9AD  7003       JNZ 0xF9B2
+13:F9AF  d3         SETB C
+13:F9B0  8001       SJMP 0xF9B3
+13:F9B2  c3         CLR C
+13:F9B3  22         RET
+13:F9B4  90d8dc     MOV DPTR,#0xD8DC
+13:F9B7  e0         MOVX A,@DPTR
+13:F9B8  24f0       ADD A,#0xF0
+13:F9BA  22         RET
+13:F9BB  90ca1e     MOV DPTR,#0xCA1E
+13:F9BE  e0         MOVX A,@DPTR
+13:F9BF  fe         MOV R6,A
+13:F9C0  a3         INC DPTR
+13:F9C1  e0         MOVX A,@DPTR
+13:F9C2  ff         MOV R7,A
+13:F9C3  ee         MOV A,R6
+13:F9C4  22         RET
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x13 FBE0 20
+13:FBE0  f0         MOVX @DPTR,A
+13:FBE1  0230b9     LJMP 0x30B9
+13:FBE4  e0         MOVX A,@DPTR
+13:FBE5  54fe       ANL A,#0xFE
+13:FBE7  4401       ORL A,#0x01
+13:FBE9  f0         MOVX @DPTR,A
+13:FBEA  22         RET
+13:FBEB  9003a3     MOV DPTR,#0x03A3
+13:FBEE  ef         MOV A,R7
+13:FBEF  f0         MOVX @DPTR,A
+13:FBF0  22         RET
+13:FBF1  12ad1f     LCALL 0xAD1F
+13:FBF4  0230d7     LJMP 0x30D7
+13:FBF7  12ad1f     LCALL 0xAD1F
+13:FBFA  0230d7     LJMP 0x30D7
+13:FBFD  12ad1f     LCALL 0xAD1F
+13:FC00  0230d7     LJMP 0x30D7
+13:FC03  1230ef     LCALL 0x30EF
+13:FC06  02f2cb     LJMP 0xF2CB
+13:FC09  122e07     LCALL 0x2E07
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x0C DB7C 25
+0C:DB7C  ed         MOV A,R5
+0C:DB7D  1290e8     LCALL 0x90E8
+0C:DB80  c007       PUSH 0x07
+0C:DB82  129068     LCALL 0x9068
+0C:DB85  d007       POP 0x07
+0C:DB87  121e71     LCALL 0x1E71
+0C:DB8A  90d897     MOV DPTR,#0xD897
+0C:DB8D  ef         MOV A,R7
+0C:DB8E  f0         MOVX @DPTR,A
+0C:DB8F  22         RET
+0C:DB90  90c9cd     MOV DPTR,#0xC9CD
+0C:DB93  e0         MOVX A,@DPTR
+0C:DB94  ff         MOV R7,A
+0C:DB95  121c91     LCALL 0x1C91
+0C:DB98  ef         MOV A,R7
+0C:DB99  75f005     MOV B,#0x05
+0C:DB9C  a4         MUL AB
+0C:DB9D  245e       ADD A,#0x5E
+0C:DB9F  f582       MOV DPL,A
+0C:DBA1  e4         CLR A
+0C:DBA2  34d1       ADDC A,#0xD1
+0C:DBA4  f583       MOV DPH,A
+0C:DBA6  22         RET
+0C:DBA7  90cd42     MOV DPTR,#0xCD42
+0C:DBAA  eb         MOV A,R3
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x0C E6B0 20
+0C:E6B0  017f       AJMP 0xE07F
+0C:E6B2  04         INC A
+0C:E6B3  121151     LCALL 0x1151
+0C:E6B6  1222e5     LCALL 0x22E5
+0C:E6B9  22         RET
+0C:E6BA  e4         CLR A
+0C:E6BB  90d897     MOV DPTR,#0xD897
+0C:E6BE  f0         MOVX @DPTR,A
+0C:E6BF  90d17b     MOV DPTR,#0xD17B
+0C:E6C2  e0         MOVX A,@DPTR
+0C:E6C3  14         DEC A
+0C:E6C4  6032       JZ 0xE6F8
+0C:E6C6  04         INC A
+0C:E6C7  7047       JNZ 0xE710
+0C:E6C9  90d8dc     MOV DPTR,#0xD8DC
+0C:E6CC  e0         MOVX A,@DPTR
+0C:E6CD  ff         MOV R7,A
+0C:E6CE  7012       JNZ 0xE6E2
+0C:E6D0  ef         MOV A,R7
+0C:E6D1  7004       JNZ 0xE6D7
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x0C FEAE 20
+0C:FEAE  04         INC A
+0C:FEAF  7002       JNZ 0xFEB3
+0C:FEB1  d3         SETB C
+0C:FEB2  22         RET
+0C:FEB3  c3         CLR C
+0C:FEB4  22         RET
+0C:FEB5  e4         CLR A
+0C:FEB6  90d897     MOV DPTR,#0xD897
+0C:FEB9  f0         MOVX @DPTR,A
+0C:FEBA  90d899     MOV DPTR,#0xD899
+0C:FEBD  f0         MOVX @DPTR,A
+0C:FEBE  22         RET
+0C:FEBF  129232     LCALL 0x9232
+0C:FEC2  75f003     MOV B,#0x03
+0C:FEC5  84         DIV AB
+0C:FEC6  ff         MOV R7,A
+0C:FEC7  22         RET
+0C:FEC8  90cffd     MOV DPTR,#0xCFFD
+0C:FECB  e0         MOVX A,@DPTR
+0C:FECC  24ff       ADD A,#0xFF
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x01 DD73 40
+01:DD73  12e4f5     LCALL 0xE4F5
+01:DD76  bf2203     CJNE R7,#0x22,0xDD7C
+01:DD79  02e18f     LJMP 0xE18F
+01:DD7C  12e4f5     LCALL 0xE4F5
+01:DD7F  bf2303     CJNE R7,#0x23,0xDD85
+01:DD82  02e186     LJMP 0xE186
+01:DD85  12e500     LCALL 0xE500
+01:DD88  bf2606     CJNE R7,#0x26,0xDD91
+01:DD8B  90d897     MOV DPTR,#0xD897
+01:DD8E  02de09     LJMP 0xDE09
+01:DD91  12e500     LCALL 0xE500
+01:DD94  bf0906     CJNE R7,#0x09,0xDD9D
+01:DD97  90d88e     MOV DPTR,#0xD88E
+01:DD9A  02de09     LJMP 0xDE09
+01:DD9D  12e50b     LCALL 0xE50B
+01:DDA0  bf2406     CJNE R7,#0x24,0xDDA9
+01:DDA3  90d891     MOV DPTR,#0xD891
+01:DDA6  02de09     LJMP 0xDE09
+01:DDA9  12e50b     LCALL 0xE50B
+01:DDAC  bf0a06     CJNE R7,#0x0A,0xDDB5
+01:DDAF  90d89a     MOV DPTR,#0xD89A
+01:DDB2  02de09     LJMP 0xDE09
+01:DDB5  12e52c     LCALL 0xE52C
+01:DDB8  bf2705     CJNE R7,#0x27,0xDDC0
+01:DDBB  90d89d     MOV DPTR,#0xD89D
+01:DDBE  8049       SJMP 0xDE09
+01:DDC0  12e52c     LCALL 0xE52C
+01:DDC3  bf2805     CJNE R7,#0x28,0xDDCB
+01:DDC6  90d8a3     MOV DPTR,#0xD8A3
+01:DDC9  803e       SJMP 0xDE09
+01:DDCB  12e54d     LCALL 0xE54D
+01:DDCE  bf2505     CJNE R7,#0x25,0xDDD6
+01:DDD1  90d894     MOV DPTR,#0xD894
+01:DDD4  8033       SJMP 0xDE09
+01:DDD6  12e54d     LCALL 0xE54D
+01:DDD9  bf2905     CJNE R7,#0x29,0xDDE1
+01:DDDC  90d8a6     MOV DPTR,#0xD8A6
+01:DDDF  8028       SJMP 0xDE09
+01:DDE1  12e579     LCALL 0xE579
+01:DDE4  bf2b06     CJNE R7,#0x2B,0xDDED
+exit=0
+
+$ d ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin 0x12 92DB 60
+12:92DB  903005     MOV DPTR,#0x3005
+12:92DE  e0         MOVX A,@DPTR
+12:92DF  541f       ANL A,#0x1F
+12:92E1  fe         MOV R6,A
+12:92E2  a3         INC DPTR
+12:92E3  1261f8     LCALL 0x61F8
+12:92E6  fe         MOV R6,A
+12:92E7  90c9b7     MOV DPTR,#0xC9B7
+12:92EA  12619f     LCALL 0x619F
+12:92ED  1262c6     LCALL 0x62C6
+12:92F0  90300a     MOV DPTR,#0x300A
+12:92F3  e0         MOVX A,@DPTR
+12:92F4  541f       ANL A,#0x1F
+12:92F6  fe         MOV R6,A
+12:92F7  a3         INC DPTR
+12:92F8  1261f8     LCALL 0x61F8
+12:92FB  8ff0       MOV B,R7
+12:92FD  1263bc     LCALL 0x63BC
+12:9300  903008     MOV DPTR,#0x3008
+12:9303  e0         MOVX A,@DPTR
+12:9304  543f       ANL A,#0x3F
+12:9306  fe         MOV R6,A
+12:9307  a3         INC DPTR
+12:9308  1261f8     LCALL 0x61F8
+12:930B  900005     MOV DPTR,#0x0005
+12:930E  8ff0       MOV B,R7
+12:9310  123a0f     LCALL 0x3A0F
+12:9313  90300c     MOV DPTR,#0x300C
+12:9316  e0         MOVX A,@DPTR
+12:9317  543f       ANL A,#0x3F
+12:9319  fe         MOV R6,A
+12:931A  a3         INC DPTR
+12:931B  1261f8     LCALL 0x61F8
+12:931E  fe         MOV R6,A
+12:931F  90c9b7     MOV DPTR,#0xC9B7
+12:9322  12619f     LCALL 0x619F
+12:9325  900007     MOV DPTR,#0x0007
+12:9328  1262c9     LCALL 0x62C9
+12:932B  90300e     MOV DPTR,#0x300E
+12:932E  e0         MOVX A,@DPTR
+12:932F  541f       ANL A,#0x1F
+12:9331  fe         MOV R6,A
+12:9332  a3         INC DPTR
+12:9333  1261f8     LCALL 0x61F8
+12:9336  900009     MOV DPTR,#0x0009
+12:9339  8ff0       MOV B,R7
+12:933B  123a0f     LCALL 0x3A0F
+12:933E  903011     MOV DPTR,#0x3011
+12:9341  e0         MOVX A,@DPTR
+12:9342  543f       ANL A,#0x3F
+12:9344  fe         MOV R6,A
+12:9345  a3         INC DPTR
+12:9346  1261f8     LCALL 0x61F8
+12:9349  90000d     MOV DPTR,#0x000D
+12:934C  8ff0       MOV B,R7
+12:934E  123a0f     LCALL 0x3A0F
+12:9351  903013     MOV DPTR,#0x3013
+12:9354  e0         MOVX A,@DPTR
+12:9355  541f       ANL A,#0x1F
+12:9357  fe         MOV R6,A
+exit=0
+
+$ grep -c sRGB ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin
+0
+exit=1
+
+$ grep -c E022 ../m28u-smartod/firmware/M28U_F10_stock_from_gzf.bin
+0
+exit=1
+

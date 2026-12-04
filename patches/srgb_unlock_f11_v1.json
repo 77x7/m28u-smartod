@@ -1,0 +1,54 @@
+{
+ "base_sha256": "1ff616f5adcebf5057bd33405709757a68918b3cbfc0fabcad109e8a0a8128d0",
+ "patches": [
+  {
+   "bank": 3,
+   "addr": 27990,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu greying helper (XRL A,#5) (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40310,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40477,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40534,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42195,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42231,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42252,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  }
+ ]
+}

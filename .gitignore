@@ -1,0 +1,16 @@
+tools/ghidra_12.2_PUBLIC/
+tools/jdk-*/
+tools/linsn_2796Code/
+tools/awto-ddc/
+tools/gbmonctl/
+downloads/
+analysis/ghidra_proj/
+analysis/banks/
+analysis/author_gzf_blocks/
+analysis/regdb/
+analysis/*.log
+firmware/*.bin
+*.pyc
+__pycache__/
+dumps/
+build/

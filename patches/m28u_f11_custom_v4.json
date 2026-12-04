@@ -1,0 +1,138 @@
+{
+ "base_sha256": "1ff616f5adcebf5057bd33405709757a68918b3cbfc0fabcad109e8a0a8128d0",
+ "patches": [
+  {
+   "bank": 0,
+   "addr": 57850,
+   "expect": "12 0f ad",
+   "new": "12 fe 38",
+   "why": "Redirect main-loop timer call to the trampoline"
+  },
+  {
+   "bank": 0,
+   "addr": 65080,
+   "expect": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+   "new": "12 0f ad c0 e0 c0 82 c0 83 90 d0 f3 e0 54 07 64 01 70 0a c0 00 90 bf de 12 0d 17 d0 00 d0 83 d0 82 d0 e0 22",
+   "why": "Run stock timer first, then dispatch continuous Smart OD"
+  },
+  {
+   "bank": 20,
+   "addr": 49118,
+   "expect": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+   "new": "c0 d0 c0 f0 c0 01 c0 02 c0 03 c0 04 c0 05 c0 06 c0 07 12 c0 e8 50 03 02 c0 d5 10 af 03 02 c0 d5 12 c0 e8 40 31 44 40 f0 12 c1 3a 40 29 90 30 00 e0 54 8f f9 90 30 05 e0 54 1f fb a3 e0 24 01 fa e4 3b fb 90 30 08 e0 54 3f fd a3 e0 24 01 fc e4 3d fd d2 af 80 05 d2 af 02 c0 d5 eb 70 04 ea 30 e7 4b ed 70 06 ec c3 94 c8 40 42 c0 01 c0 02 c0 03 c0 04 c0 05 12 c1 50 ef 70 2c c3 e8 94 cc e9 94 0d ee 94 08 40 20 c3 e8 94 91 e9 94 60 ee 94 38 50 14 12 c1 7a 40 0f d0 05 d0 04 d0 03 d0 02 d0 01 10 af 0b 80 06 e5 81 24 fb f5 81 02 c0 d5 12 c0 e8 40 40 90 30 00 e0 54 8f 69 70 37 90 30 05 a3 e0 24 01 6a 70 2d 75 82 05 e0 54 1f 34 00 6b 70 22 75 82 09 e0 24 01 6c 70 19 75 82 08 e0 54 3f 34 00 6d 70 0e 12 c1 3a 40 09 90 03 a3 e0 6f 70 02 ee f0 d2 af d0 07 d0 06 d0 05 d0 04 d0 03 d0 02 d0 01 d0 f0 d0 d0 22 90 d0 f3 e0 54 07 b4 01 5d 90 03 a1 e0 54 c8 b4 c8 54 90 d8 db e0 54 03 70 4c 90 d8 e0 e0 b4 03 45 90 d8 60 e0 54 0b b4 01 3c a3 e0 b4 04 37 a3 e0 70 33 90 d5 09 e0 54 f0 70 2b 90 01 58 e0 30 e0 24 90 40 07 e0 54 1f b4 14 1b 90 30 01 e0 20 e0 14 90 30 03 e0 54 f3 70 0c 75 82 02 e0 20 e7 05 30 e5 02 c3 22 d3 22 ea 8c f0 a4 f8 a9 f0 eb 8c f0 a4 29 f9 e4 35 f0 fe ea 8d f0 a4 29 f9 ee 35 f0 fe e4 34 00 ff eb 8d f0 a4 2e fe ef 35 f0 ff 22 90 de 00 e4 93 b4 01 6f 74 03 93 fa 74 01 93 c3 94 02 40 63 b4 07 00 50 5e 23 24 05 93 fb c3 9a 40 55 eb c3 94 41 50 4f 90 03 a3 e0 ff c3 9a 40 3f 75 f0 06 a4 fc ef b5 03 02 80 15 50 35 90 de 12 ec 25 82 f5 82 e5 f0 35 83 f5 83 12 c1 f3 40 1b ef 6a 60 22 90 de 0f ec 25 82 f5 82 e5 f0 35 83 f5 83 12 c1 f3 40 0f ef 14 80 08 ef 04 80 04 ea 80 01 eb fe c3 22 d3 22 e4 93 fd e8 c3 9d a3 e4 93 fd e9 9d a3 e4 93 fd ee 9d 22",
+   "why": "Guard, latch, and update the Smart OD gain"
+  },
+  {
+   "bank": 20,
+   "addr": 56832,
+   "expect": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+   "new": "01 02 3c 00 90 08 ff ff ff ff ff ff ff ff ff ff ff ff a6 1d 14 13 f1 14 ff 5f 11 da fc 11 9e 4a 0f 99 c3 0f 76 a7 0d 9a 07 0e 63 55 0c 9f a3 0c f0 3e 0b d8 7f 0b a0 55 0a 56 8c 0a 4b 8f 09 09 be 09",
+   "why": "Versioned interpolation nodes and their hysteresis thresholds (v3 curve: 60 Hz 0x00 -> 144 Hz 0x08)"
+  },
+  {
+   "bank": 5,
+   "addr": 50468,
+   "expect": "4403f0",
+   "new": "02ff00",
+   "why": "Redirect F11 panel-init tail to the bank-05 trampoline"
+  },
+  {
+   "bank": 5,
+   "addr": 65280,
+   "expect": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "new": "4403f0c0e0c0d0e581c394825035c082c083c0f053d0e7c000c001c002c003c004c005c006c00790e000120d17d007d006d005d004d003d002d001d000d0f0d083d082d0d0d0e002c527",
+   "why": "Replay the stock write, preserve registers, call bank 14, and return to F11"
+  },
+  {
+   "bank": 20,
+   "addr": 57344,
+   "expect": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "new": "02e698e544d5e0fdd582f822c082c083a8811874ab26fee40836ff8e828f83e0fd4305038e828f83edf0a8811874b126f582e40836f583743ff01581158122c082c083a8811874a326fee40836ff8e828f83e0fd5305fe8e828f83edf04305018e828f83edf01581158122e581240df581e58260067e007f9f80047e007f9de58124fcf8a60608a607e58124f1f88605a881181874105df6a881187600a8811818e66020c005e58124fbf874a326fae40836fb8a828b83e0fd4305208a828b83edf0d005e58124fcf874a326fae40836fb8a828b83e0fc53047f8a828b83ecf0e58124fcf874b026fbe40836fc8b828c83e0fa5302074302a08b828c83eaf0e58124fcf88682088683c00512e00cd005e58124fcf874a426f582e40836f583edf0e58124fcf874a526f582e40836f583e58124f0f8e6f0e58124fcf874a626f582e40836f583e58124eff8e6f0e58124fcf874a726fbe40836fce58124eef886021a8b828c83eaf0a8811818e6702ffce58124eef8c3ec965024c005e58124fbf874a826fae40836fbe58124ecf8ec26f987058a828b83edf00cd00580d2e58124fcf88682088683c00512e03fd005e58124fcf874a926fbe40836fce58124fcf8e58124f4f974ae26f7e4083609f7e58124fcf8e58124f6f974aa26f7e4083609f7e58124faf874805df6087600a8817600a881b60700400302e3b1a88118e58124eef9c3e697400302e3b1a8810675826412e003e58124fcf874b126ffe40836fa7e0075820112e0038f828a83e0fd30e107ed20e50302e3b1ed20e50302e3a5ed20e2198b828c83e0ffa8811818e660047e3080027ef08f05ee5d6037a8811818e6700302e3b1e58124fcf88682088683c004c00312e00cd003d004e58124fcf88682088683c004c00312e03fd003d00402e1f2a8811818e6700de58124eef8a98119e6f702e1f2e58124f4f88682088683e0fd741f5dfee58124eef8e58124f8f9e6f7097700a8811886057f00e58124f8f8e6c39df608e69ff68e027f00e58124f8f8c3e69a08e664808ff063f08095f0500302e3b1a8811886078e051eed6017e58124edf8ef26f90fe58124f6f88682088683e0f780e3a88118a607e58124eef8c3ef96400302e1f2e58124faf8e60846607bc003c004e58124faf88682088683c007c004c00312e00cd003d004d007e58124faf874a626fae40836fde58124edf8ef268a828d83f0e58124faf874a726fce40836fde58124ecf8e6c39fff1f8c828d83eff0e58124faf88682088683c004c00312e03fd003d004d004d00302e1f20ebe1900500302e22402e1f2e58124fcf874b026fee40836ff8e828f83e0fd5305078e828f83edf0e58124fcf8868208868312e00ca88118e58124eef986f0e7b5f00474018001e4f582e58124f3f58122e582ff60047e6080027e62e58124fcf8e6c0e0e58124fcf8e6c0e0c006e4c0e0e58124faf8e6c0e08f8212e06be58124fbf581220581af82ae81c0067401c0e0c4c0e08f8212e3f6158115811581158122058105810581af82c00712e42ad007e58124fef9e58124fbf8e604f7e904f876128906c007c001c0067402c0e07440c0e08f8212e3f6ae82158115811581d001d007ee7004f582805f8906c007c001c0067403c0e07450c0e08f8212e3f6ae82158115811581d001d007ee60078706be1c028005758200802f8906c001c0067403c0e07410c0e08f8212e3f6af82158115811581d001ef7004f582800b09098707e4bf630104f58215811581158122c082e5812405f5817e00e58124fbf88682c00612e42ad006e58124fef9e58124f8f8e6f7e904f8c001e58124f6f9e7f6d001740229fdc000a805c001e58124f4f9e7f6d001d0008904c006c005c001c000c0047403c0e07440c0e0c000e58124f3f88682d00012e3f6ac82158115811581d000d001d005d006ec700302e6887c01c000e58124f4f8e6d00060047b1180027b10c3ec9b400302e688ebc39cfa24fc50027a03c000e58124f4f8e6d000602dc006ecc454f0f78c06ee04c454f0f60e0eeec454f0fec000a805a606d000bc10028004d006802dd00677ff8027c000e58124f5f8e6f7d000c001e58124f5f9e7f6d001c000a805c001e58124f4f9e7f6d001d000ea2cfc8907c000e58124fbf8ecb5030474018001e4f6e58124fbf8e6d000600dc000e58124fcf87600d000800bc000e58124fcf87640d000c006c000e58124fbf88606d000c006c005c004c003c001c000c007c002c006c000e58124f0f88682d00012e3f6af82158115811581d000d001d003d004d005d006d006ef600fc000e58124fbf8e6d000700c02e5890ebe0a00500302e500e58124faf58122058105810581e58124fef97f008906c007c001c0067403c0e0e4c0e07404c0e07490c0e08f8212e06bae82e58124fbf581d001d007ee60188706be3813e904f88606beec0b740229f88606be1102800302e7ff0fbf020040b477c07f008906c007c001c0067401c0e004c0e014c0e003c0e08f8212e06bae82e58124fbf581d001d007ee700302e7ff0fbf020040ce7f687e00c007c006c00775820012e447ad821581d006d007ed6017c007c006c00775820112e447ad821581d006d007ed70060ebe0a0040ccbe0a0302e7e67e10c007c006e4c0e0c006c006c00775820012e4f6e58124fcf581d006d007c007c006e4c0e0c006c006c00775820112e4f6e58124fcf581d006d0078e0574102dfe70be8f060ec007c0067401c0e0e4c0e07410c0e0c00675820012e4f6e58124fcf581d0067401c0e0e4c0e07410c0e0c00675820112e4f6e58124fcf581d0078f0674022eff2493400302e72975820012e42a75820112e42a15811581158122",
+   "why": "Neutralize all three Novatek TCON LUTs on both AUX ports, including column 17"
+  },
+  {
+   "bank": 3,
+   "addr": 27990,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu greying helper (XRL A,#5) (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40310,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40477,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40534,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: menu item gate (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42195,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42231,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42252,
+   "expect": "05",
+   "new": "ff",
+   "why": "sRGB unlock: value-apply refusal (D121==5 -> never)"
+  },
+  {
+   "bank": 3,
+   "addr": 40185,
+   "expect": "9e",
+   "new": "9f",
+   "why": "sRGB unlock v4: Super Resolution (item 0x08) predicate -> enabled stub 03:9F64 (high byte)"
+  },
+  {
+   "bank": 3,
+   "addr": 40186,
+   "expect": "70",
+   "new": "64",
+   "why": "sRGB unlock v4: Super Resolution (item 0x08) predicate -> enabled stub 03:9F64 (low byte)"
+  },
+  {
+   "bank": 20,
+   "addr": 42187,
+   "expect": "04",
+   "new": "ff",
+   "why": "sRGB unlock v4: value gate 14:A4BB branch 1 (D0F1==4 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42223,
+   "expect": "04",
+   "new": "ff",
+   "why": "sRGB unlock v4: value gate 14:A4BB branch 2 (D0F1==4 -> never)"
+  },
+  {
+   "bank": 20,
+   "addr": 42244,
+   "expect": "04",
+   "new": "ff",
+   "why": "sRGB unlock v4: value gate 14:A4BB branch 3 (D0F1==4 -> never)"
+  }
+ ]
+}

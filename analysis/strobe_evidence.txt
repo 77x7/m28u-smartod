@@ -1,0 +1,943 @@
+image  : ~/Projects/m28u-smartod/firmware/M28U_F11_stock.bin
+sha256 : 1ff616f5adcebf5057bd33405709757a68918b3cbfc0fabcad109e8a0a8128d0
+size   : 0x1B0000
+
+==============================================================================
+A. OSD page 0x19 item row table (bank 0x03)
+==============================================================================
+03:571F .. 03:5726 = 07 10 08 0b 0c 0d 14 16
+row builder entry 03:91E0:
+03:91E0  ef         MOV A,R7
+03:91E1  90571f     MOV DPTR,#0x571F
+03:91E4  93         MOVC A,@A+DPTR
+03:91E5  24f8       ADD A,#0xF8
+03:91E7  6076       JZ 0x925F
+03:91E9  24fd       ADD A,#0xFD
+03:91EB  7003       JNZ 0x91F0
+03:91ED  02927b     LJMP 0x927B
+03:91F0  14         DEC A
+03:91F1  7003       JNZ 0x91F6
+03:91F3  029296     LJMP 0x9296
+03:91F6  14         DEC A
+03:91F7  7003       JNZ 0x91FC
+03:91F9  0292b5     LJMP 0x92B5
+03:91FC  24fd       ADD A,#0xFD
+03:91FE  6043       JZ 0x9243
+03:9200  2409       ADD A,#0x09
+03:9202  6003       JZ 0x9207
+03:9204  0292d8     LJMP 0x92D8
+03:9207  90d11e     MOV DPTR,#0xD11E
+03:920A  e0         MOVX A,@DPTR
+03:920B  30e01b     JNB ACC.0,0x9229
+
+==============================================================================
+B. inline dispatch table reached by 03:9CF3 LCALL 0x3DAC
+==============================================================================
+raw 03:9CF6 .. 03:9D5F:
+9d 86 07 9e 70 08 9e 70 09 9e 00 0a 9e 86 0b 9d bc 0c 9e af 0d 9e 9c 10 9d d0 22 9d ed 23 9e 70 24 9e 70 25 9e 70 26 9e 70 27 9d 57 28 9e c7 2a 9e 49 2b 9e 13 2c 9e e5 2e 9e f5 32 9e f5 33 9f 05 39 9f 21 3a 9f 2c 58 9f 5c 62 9f 5c 65 9e bb 74 9f 54 7a 9f 35 7b 9f 3e 7c 9f 49 7d 00 00 9f 64 90 d1 43 e0 60 03 7f 01 22
+decoded [addr_hi addr_lo key] triples until 00 00 terminator:
+   key 0x07 -> 03:9D86
+   key 0x08 -> 03:9E70
+   key 0x09 -> 03:9E70
+   key 0x0A -> 03:9E00
+   key 0x0B -> 03:9E86
+   key 0x0C -> 03:9DBC
+   key 0x0D -> 03:9EAF
+   key 0x10 -> 03:9E9C
+   key 0x22 -> 03:9DD0
+   key 0x23 -> 03:9DED
+   key 0x24 -> 03:9E70
+   key 0x25 -> 03:9E70
+   key 0x26 -> 03:9E70
+   key 0x27 -> 03:9E70
+   key 0x28 -> 03:9D57
+   key 0x2A -> 03:9EC7
+   key 0x2B -> 03:9E49
+   key 0x2C -> 03:9E13
+   key 0x2E -> 03:9EE5
+   key 0x32 -> 03:9EF5
+   key 0x33 -> 03:9EF5
+   key 0x39 -> 03:9F05
+   key 0x3A -> 03:9F21
+   key 0x58 -> 03:9F2C
+   key 0x62 -> 03:9F5C
+   key 0x65 -> 03:9F5C
+   key 0x74 -> 03:9EBB
+   key 0x7A -> 03:9F54
+   key 0x7B -> 03:9F35
+   key 0x7C -> 03:9F3E
+   key 0x7D -> 03:9F49
+
+==============================================================================
+C. Aim row label: 03:9207 gates on D11E.0
+==============================================================================
+03:9207  90d11e     MOV DPTR,#0xD11E
+03:920A  e0         MOVX A,@DPTR
+03:920B  30e01b     JNB ACC.0,0x9229
+03:920E  12942b     LCALL 0x942B
+03:9211  700b       JNZ 0x921E
+03:9213  1266af     LCALL 0x66AF
+03:9216  7442       MOV A,#0x42
+03:9218  1267d2     LCALL 0x67D2
+03:921B  0292af     LJMP 0x92AF
+03:921E  1266af     LCALL 0x66AF
+03:9221  7442       MOV A,#0x42
+03:9223  12676d     LCALL 0x676D
+03:9226  0292af     LJMP 0x92AF
+03:9229  12942b     LCALL 0x942B
+03:922C  700a       JNZ 0x9238
+03:922E  1266af     LCALL 0x66AF
+03:9231  7441       MOV A,#0x41
+03:9233  1267d2     LCALL 0x67D2
+03:9236  8008       SJMP 0x9240
+03:9238  1266af     LCALL 0x66AF
+03:923B  7441       MOV A,#0x41
+03:923D  12676d     LCALL 0x676D
+03:9240  0292af     LJMP 0x92AF
+03:9243  7f10       MOV R7,#0x10
+03:9245  129437     LCALL 0x9437
+03:9248  700a       JNZ 0x9254
+
+==============================================================================
+D. item 0x07 (Aim) predicate 03:9D86
+==============================================================================
+03:9D86  90d143     MOV DPTR,#0xD143
+03:9D89  e0         MOVX A,@DPTR
+03:9D8A  6003       JZ 0x9D8F
+03:9D8C  7f01       MOV R7,#0x01
+03:9D8E  22         RET
+03:9D8F  90c9f0     MOV DPTR,#0xC9F0
+03:9D92  126881     LCALL 0x6881
+03:9D95  c3         CLR C
+03:9D96  ef         MOV A,R7
+03:9D97  9463       SUBB A,#0x63
+03:9D99  ee         MOV A,R6
+03:9D9A  9400       SUBB A,#0x00
+03:9D9C  5003       JNC 0x9DA1
+03:9D9E  7f01       MOV R7,#0x01
+03:9DA0  22         RET
+03:9DA1  122bc1     LCALL 0x2BC1
+03:9DA4  5003       JNC 0x9DA9
+03:9DA6  7f01       MOV R7,#0x01
+03:9DA8  22         RET
+03:9DA9  122d2f     LCALL 0x2D2F
+03:9DAC  5003       JNC 0x9DB1
+03:9DAE  7f01       MOV R7,#0x01
+03:9DB0  22         RET
+03:9DB1  126d51     LCALL 0x6D51
+03:9DB4  6003       JZ 0x9DB9
+03:9DB6  029f64     LJMP 0x9F64
+03:9DB9  7f01       MOV R7,#0x01
+03:9DBB  22         RET
+03:9DBC  90d143     MOV DPTR,#0xD143
+03:9DBF  e0         MOVX A,@DPTR
+03:9DC0  6003       JZ 0x9DC5
+03:9DC2  7f01       MOV R7,#0x01
+03:9DC4  22         RET
+03:9DC5  126d51     LCALL 0x6D51
+03:9DC8  6003       JZ 0x9DCD
+03:9DCA  029f64     LJMP 0x9F64
+03:9DCD  7f01       MOV R7,#0x01
+03:9DCF  22         RET
+03:9DD0  122bc1     LCALL 0x2BC1
+03:9DD3  5003       JNC 0x9DD8
+
+==============================================================================
+E. item 0x0D (FreeSync) predicate 03:9EAF
+==============================================================================
+03:9EAF  122d05     LCALL 0x2D05
+03:9EB2  ef         MOV A,R7
+03:9EB3  7003       JNZ 0x9EB8
+03:9EB5  029f64     LJMP 0x9F64
+03:9EB8  7f01       MOV R7,#0x01
+03:9EBA  22         RET
+03:9EBB  12698a     LCALL 0x698A
+03:9EBE  30e003     JNB ACC.0,0x9EC4
+03:9EC1  029f64     LJMP 0x9F64
+03:9EC4  7f01       MOV R7,#0x01
+03:9EC6  22         RET
+03:9EC7  122bc1     LCALL 0x2BC1
+03:9ECA  5003       JNC 0x9ECF
+03:9ECC  7f01       MOV R7,#0x01
+03:9ECE  22         RET
+03:9ECF  90d121     MOV DPTR,#0xD121
+03:9ED2  e0         MOVX A,@DPTR
+03:9ED3  ff         MOV R7,A
+03:9ED4  c3         CLR C
+03:9ED5  9406       SUBB A,#0x06
+03:9F64 (enabled return):
+03:9F64  7f00       MOV R7,#0x00
+03:9F66  22         RET
+03:9F67  90c9a1     MOV DPTR,#0xC9A1
+03:9F6A  ef         MOV A,R7
+item 0x0B (Display Mode) predicate 03:9E86:
+03:9E86  122d41     LCALL 0x2D41
+03:9E89  5003       JNC 0x9E8E
+03:9E8B  7f01       MOV R7,#0x01
+03:9E8D  22         RET
+03:9E8E  122d05     LCALL 0x2D05
+03:9E91  ef         MOV A,R7
+03:9E92  6420       XRL A,#0x20
+03:9E94  6003       JZ 0x9E99
+03:9E96  029f64     LJMP 0x9F64
+03:9E99  7f01       MOV R7,#0x01
+03:9E9B  22         RET
+03:9E9C  122bc1     LCALL 0x2BC1
+03:9E9F  5003       JNC 0x9EA4
+03:9EA1  7f01       MOV R7,#0x01
+03:9EA3  22         RET
+03:9EA4  126d51     LCALL 0x6D51
+03:9EA7  6003       JZ 0x9EAC
+03:9EA9  029f64     LJMP 0x9F64
+03:9EAC  7f01       MOV R7,#0x01
+03:9EAE  22         RET
+03:9EAF  122d05     LCALL 0x2D05
+03:9EB2  ef         MOV A,R7
+
+==============================================================================
+F. carry(04:E019) = the FreeSync interlock predicate
+==============================================================================
+04:E019  90d6db     MOV DPTR,#0xD6DB
+04:E01C  e0         MOVX A,@DPTR
+04:E01D  ff         MOV R7,A
+04:E01E  20e00d     JB ACC.0,0xE02E
+04:E021  c3         CLR C
+04:E022  13         RRC A
+04:E023  20e008     JB ACC.0,0xE02E
+04:E026  e0         MOVX A,@DPTR
+04:E027  13         RRC A
+04:E028  13         RRC A
+04:E029  543f       ANL A,#0x3F
+04:E02B  30e003     JNB ACC.0,0xE031
+04:E02E  d3         SETB C
+04:E02F  8001       SJMP 0xE032
+04:E031  c3         CLR C
+04:E032  4032       JC 0xE066
+04:E034  90d6d0     MOV DPTR,#0xD6D0
+04:E037  e0         MOVX A,@DPTR
+04:E038  ff         MOV R7,A
+04:E039  20e024     JB ACC.0,0xE060
+04:E03C  13         RRC A
+04:E03D  20e020     JB ACC.0,0xE060
+04:E040  e0         MOVX A,@DPTR
+04:E041  13         RRC A
+04:E042  13         RRC A
+04:E043  543f       ANL A,#0x3F
+04:E045  20e018     JB ACC.0,0xE060
+04:E048  ef         MOV A,R7
+04:E049  13         RRC A
+04:E04A  13         RRC A
+04:E04B  13         RRC A
+04:E04C  541f       ANL A,#0x1F
+04:E04E  20e00f     JB ACC.0,0xE060
+04:E051  e0         MOVX A,@DPTR
+04:E052  c4         SWAP A
+04:E053  540f       ANL A,#0x0F
+04:E055  20e008     JB ACC.0,0xE060
+04:E058  ef         MOV A,R7
+04:E059  c4         SWAP A
+04:E05A  13         RRC A
+04:E05B  5407       ANL A,#0x07
+04:E05D  30e003     JNB ACC.0,0xE063
+04:E060  d3         SETB C
+04:E061  8001       SJMP 0xE064
+04:E063  c3         CLR C
+04:E064  5003       JNC 0xE069
+04:E066  d3         SETB C
+04:E067  8001       SJMP 0xE06A
+04:E069  c3         CLR C
+04:E06A  4005       JC 0xE071
+04:E06C  12117b     LCALL 0x117B
+04:E06F  5003       JNC 0xE074
+04:E071  d3         SETB C
+04:E072  8001       SJMP 0xE075
+04:E074  c3         CLR C
+04:E075  22         RET
+04:E076  90c9c8     MOV DPTR,#0xC9C8
+04:E079  ef         MOV A,R7
+04:E07A  f0         MOVX @DPTR,A
+04:E07B  7ac9       MOV R2,#0xC9
+04:E07D  79c9       MOV R1,#0xC9
+04:E07F  127caa     LCALL 0x7CAA
+04:E082  127de2     LCALL 0x7DE2
+04:E085  12da57     LCALL 0xDA57
+04:E088  127de2     LCALL 0x7DE2
+04:E08B  1225cd     LCALL 0x25CD
+04:E08E  90c9c9     MOV DPTR,#0xC9C9
+04:E091  e0         MOVX A,@DPTR
+04:E092  6021       JZ 0xE0B5
+04:E094  90c9c8     MOV DPTR,#0xC9C8
+04:E097  e0         MOVX A,@DPTR
+04:E098  ff         MOV R7,A
+04:E099  12fea7     LCALL 0xFEA7
+04:E09C  127c67     LCALL 0x7C67
+04:E09F  c3         CLR C
+04:E0A0  13         RRC A
+04:E0A1  90c9c8     MOV DPTR,#0xC9C8
+04:E0A4  30e006     JNB ACC.0,0xE0AD
+04:E0A7  e0         MOVX A,@DPTR
+04:E0A8  ff         MOV R7,A
+04:E0A9  d204       SETB 32.4
+04:E0AB  801f       SJMP 0xE0CC
+04:E0AD  e0         MOVX A,@DPTR
+04:E0AE  ff         MOV R7,A
+04:E0AF  d204       SETB 32.4
+04:E0B1  e4         CLR A
+04:E0B2  fd         MOV R5,A
+04:E0B3  8019       SJMP 0xE0CE
+04:E0B5  90c9c8     MOV DPTR,#0xC9C8
+04:E0B8  e0         MOVX A,@DPTR
+04:E0B9  ff         MOV R7,A
+04:E0BA  12fea7     LCALL 0xFEA7
+04:E0BD  127c67     LCALL 0x7C67
+the 0x117B veneer used by the last term:
+04:117B  90f413     MOV DPTR,#0xF413
+04:117E  020c7f     LJMP 0x0C7F
+04:1181  90e4f1     MOV DPTR,#0xE4F1
+04:1184  020c7f     LJMP 0x0C7F
+04:1187  90dfb8     MOV DPTR,#0xDFB8
+04:118A  020c7f     LJMP 0x0C7F
+04:118D  909273     MOV DPTR,#0x9273
+04:1190  020c7f     LJMP 0x0C7F
+
+==============================================================================
+G. every call site of the 0x2D41 veneer (= 04:E019)
+==============================================================================
+LCALL 0x2D41 : 03:5AED 03:8262 03:9E86 0D:FE25 14:65A1 14:717E 14:860F 14:A125 14:ADA1 14:BBC9 14:BDE1 14:BDF1
+LJMP  0x2D41 : (none)
+
+==============================================================================
+H. 14:BBC9 returns 0 while FreeSync active, else 100/0
+==============================================================================
+14:BBC9  122d41     LCALL 0x2D41
+14:BBCC  5003       JNC 0xBBD1
+14:BBCE  7f00       MOV R7,#0x00
+14:BBD0  22         RET
+14:BBD1  90d11e     MOV DPTR,#0xD11E
+14:BBD4  e0         MOVX A,@DPTR
+14:BBD5  c3         CLR C
+14:BBD6  13         RRC A
+14:BBD7  20e003     JB ACC.0,0xBBDD
+14:BBDA  7f64       MOV R7,#0x64
+14:BBDC  22         RET
+14:BBDD  7f00       MOV R7,#0x00
+caller 04:8C50 .. 04:8C60:
+04:8C50  f0         MOVX @DPTR,A
+04:8C51  12fa47     LCALL 0xFA47
+04:8C54  5005       JNC 0x8C5B
+04:8C56  c201       CLR 32.1
+04:8C58  121049     LCALL 0x1049
+04:8C5B  1210a9     LCALL 0x10A9
+04:8C5E  90d6fb     MOV DPTR,#0xD6FB
+04:8C61  ef         MOV A,R7
+04:8C62  f0         MOVX @DPTR,A
+04:8C63  e4         CLR A
+04:8C64  ff         MOV R7,A
+04:8C65  1210af     LCALL 0x10AF
+04:8C68  1210b5     LCALL 0x10B5
+04:8C6B  ef         MOV A,R7
+04:8C6C  7040       JNZ 0x8CAE
+04:8C6E  90d195     MOV DPTR,#0xD195
+
+==============================================================================
+I. D6FB (the 0/100 value) consumers
+==============================================================================
+MOV DPTR,#0xD6FB : 04:8C5E 0A:B088 0C:CA76 0C:CAD5
+0A:B088 .. 0A:B09A:
+0A:B088  90d6fb     MOV DPTR,#0xD6FB
+0A:B08B  e0         MOVX A,@DPTR
+0A:B08C  ff         MOV R7,A
+0A:B08D  e4         CLR A
+0A:B08E  fe         MOV R6,A
+0A:B08F  123a42     LCALL 0x3A42
+0A:B092  7b64       MOV R3,#0x64
+0A:B094  12a20d     LCALL 0xA20D
+0A:B097  8e33       MOV 0x33,R6
+0A:B099  8f34       MOV 0x34,R7
+0A:B09B  90c9b3     MOV DPTR,#0xC9B3
+0A:B09E  e0         MOVX A,@DPTR
+0A:B09F  2534       ADD A,0x34
+0A:B0A1  f0         MOVX @DPTR,A
+0A:B0A2  90c9b2     MOV DPTR,#0xC9B2
+0A:B0A5  e0         MOVX A,@DPTR
+0A:B0A6  3533       ADDC A,0x33
+0A:B0A8  f0         MOVX @DPTR,A
+0C:CA76 .. 0C:CA8F:
+0C:CA76  90d6fb     MOV DPTR,#0xD6FB
+0C:CA79  e0         MOVX A,@DPTR
+0C:CA7A  605d       JZ 0xCAD9
+0C:CA7C  90c9a5     MOV DPTR,#0xC9A5
+0C:CA7F  e0         MOVX A,@DPTR
+0C:CA80  7057       JNZ 0xCAD9
+0C:CA82  128e36     LCALL 0x8E36
+0C:CA85  c3         CLR C
+0C:CA86  9f         SUBB A,R7
+0C:CA87  ec         MOV A,R4
+0C:CA88  9e         SUBB A,R6
+0C:CA89  5006       JNC 0xCA91
+0C:CA8B  ae04       MOV R6,0x04
+0C:CA8D  af05       MOV R7,0x05
+0C:CA8F  8000       SJMP 0xCA91
+0C:CA91  128d57     LCALL 0x8D57
+0C:CA94  90d18d     MOV DPTR,#0xD18D
+0C:CA97  128c42     LCALL 0x8C42
+0C:CA9A  128d18     LCALL 0x8D18
+0C:CA9D  128ed1     LCALL 0x8ED1
+0C:CAA0  1291b4     LCALL 0x91B4
+0C:CAA3  c006       PUSH 0x06
+0C:CAA5  c007       PUSH 0x07
+0C:CAA7  c004       PUSH 0x04
+0C:CAA9  c005       PUSH 0x05
+0C:CAAB  12924a     LCALL 0x924A
+
+==============================================================================
+J. 0x0D:FE25 picks a 3-byte constant by FreeSync state
+==============================================================================
+0D:FE20  ac12       MOV R4,0x12
+0D:FE22  2e         ADD A,R6
+0D:FE23  e522       MOV A,0x22
+0D:FE25  122d41     LCALL 0x2D41
+0D:FE28  5005       JNC 0xFE2F
+0D:FE2A  90595c     MOV DPTR,#0x595C
+0D:FE2D  8003       SJMP 0xFE32
+0D:FE2F  905959     MOV DPTR,#0x5959
+0D:FE32  12e973     LCALL 0xE973
+0D:FE35  22         RET
+0D:FE36  90d146     MOV DPTR,#0xD146
+0D:FE39  e0         MOVX A,@DPTR
+0D:FE3A  13         RRC A
+0D:FE3B  13         RRC A
+0D:FE3C  543f       ANL A,#0x3F
+0D:FE3E  30e003     JNB ACC.0,0xFE44
+0D:FE41  7f01       MOV R7,#0x01
+0D:FE43  22         RET
+0D:FE44  7f00       MOV R7,#0x00
+0D:FE46  22         RET
+0D:FE47  12fe9e     LCALL 0xFE9E
+0D:FE4A  6006       JZ 0xFE52
+MOVC fetcher 0D:E971 .. 0D:E97E:
+0D:E971  f583       MOV DPH,A
+0D:E973  e4         CLR A
+0D:E974  93         MOVC A,@A+DPTR
+0D:E975  fb         MOV R3,A
+0D:E976  7401       MOV A,#0x01
+0D:E978  93         MOVC A,@A+DPTR
+0D:E979  fa         MOV R2,A
+0D:E97A  7402       MOV A,#0x02
+0D:E97C  93         MOVC A,@A+DPTR
+0D:E97D  f9         MOV R1,A
+0D:E97E  22         RET
+0D:E97F  e0         MOVX A,@DPTR
+0D:E980  ff         MOV R7,A
+0D:E981  f4         CPL A
+bank 0x0D data 5940..597F : 08 07 05 04 02 00 00 01 0d 0c 0c 0b 0c 0b 09 09 0a 08 07 05 04 02 00 00 00 ff 57 17 ff 58 38 fa 0f fb 0f fc 0f fe 0f 00 00 01 00 05 00 08 00 0c 00 10 00 15 00 1a 00 1f 00 25 00 2b 00 33 00 e8
+0D:5959 triple = ff 57 17  0D:595C triple = ff 58 38
+bank 0x00 data 5940..597F : 1f 90 c9 9c e0 04 f0 e0 b4 02 15 90 d1 05 e0 ff 12 2c f9 c0 07 12 5c 50 d0 07 12 2f 99 02 5b 50 12 c7 f2 80 cc 02 5b 50 02 2f 9f 7f 32 7e 00 12 2f a5 7f 4b 80 5e 02 f8 da 90 ce c2 e0 24 1e 90
+(bank 0x0D 0x59xx is a local constant table; bank 0x00 has code there)
+
+==============================================================================
+K. same constants appear as immediate triples in bank 0x14
+==============================================================================
+14:BE01 .. 14:BE10:
+14:BE01  7843       MOV R0,#0x43
+14:BE03  7cd1       MOV R4,#0xD1
+14:BE05  7a57       MOV R2,#0x57
+14:BE07  7917       MOV R1,#0x17
+14:BE09  7f12       MOV R7,#0x12
+14:BE0B  1280cb     LCALL 0x80CB
+14:BE0E  02bf26     LJMP 0xBF26
+14:BE11  e4         CLR A
+14:BE12  90c9c4     MOV DPTR,#0xC9C4
+14:BE15  f0         MOVX @DPTR,A
+14:BE16  a3         INC DPTR
+14:BE17  f0         MOVX @DPTR,A
+14:BE18  128197     LCALL 0x8197
+14:BE1B  1280c1     LCALL 0x80C1
+14:BE1E  022fed     LJMP 0x2FED
+14:BE21  781e       MOV R0,#0x1E
+14:BE21 .. 14:BE30:
+14:BE21  781e       MOV R0,#0x1E
+14:BE23  7cd1       MOV R4,#0xD1
+14:BE25  7a57       MOV R2,#0x57
+14:BE27  79d6       MOV R1,#0xD6
+14:BE29  7f19       MOV R7,#0x19
+14:BE2B  1280ed     LCALL 0x80ED
+14:BE2E  02bf9d     LJMP 0xBF9D
+14:BE31  78f4       MOV R0,#0xF4
+14:BE33  7cd0       MOV R4,#0xD0
+14:BE35  7ad1       MOV R2,#0xD1
+14:BE37  790d       MOV R1,#0x0D
+14:BE39  7f05       MOV R7,#0x05
+14:BE3B  1281c1     LCALL 0x81C1
+14:BE3E  02bdbf     LJMP 0xBDBF
+14:BE41  78ff       MOV R0,#0xFF
+14:BE43  7cd0       MOV R4,#0xD0
+
+==============================================================================
+L. MCU PWM block: code that programs it
+==============================================================================
+00:8A9B .. 00:8AF8 (channel dispatcher head):
+00:8A9B  ef         MOV A,R7
+00:8A9C  24fe       ADD A,#0xFE
+00:8A9E  6056       JZ 0x8AF6
+00:8AA0  24fe       ADD A,#0xFE
+00:8AA2  7003       JNZ 0x8AA7
+00:8AA4  028b2f     LJMP 0x8B2F
+00:8AA7  24fc       ADD A,#0xFC
+00:8AA9  7003       JNZ 0x8AAE
+00:8AAB  028b6f     LJMP 0x8B6F
+00:8AAE  24f8       ADD A,#0xF8
+00:8AB0  7003       JNZ 0x8AB5
+00:8AB2  028ba8     LJMP 0x8BA8
+00:8AB5  24f0       ADD A,#0xF0
+00:8AB7  7003       JNZ 0x8ABC
+00:8AB9  028bf1     LJMP 0x8BF1
+00:8ABC  241f       ADD A,#0x1F
+00:8ABE  6003       JZ 0x8AC3
+00:8AC0  028c42     LJMP 0x8C42
+00:8AC3  90ff3a     MOV DPTR,#0xFF3A
+00:8AC6  e0         MOVX A,@DPTR
+00:8AC7  4401       ORL A,#0x01
+00:8AC9  f0         MOVX @DPTR,A
+00:8ACA  90ff53     MOV DPTR,#0xFF53
+00:8ACD  e0         MOVX A,@DPTR
+00:8ACE  4401       ORL A,#0x01
+00:8AD0  f0         MOVX @DPTR,A
+00:8AD1  90ff4c     MOV DPTR,#0xFF4C
+00:8AD4  128014     LCALL 0x8014
+00:8AD7  127f3b     LCALL 0x7F3B
+00:8ADA  90ff4a     MOV DPTR,#0xFF4A
+00:8ADD  f0         MOVX @DPTR,A
+00:8ADE  90ff49     MOV DPTR,#0xFF49
+00:8AE1  e0         MOVX A,@DPTR
+00:8AE2  54fe       ANL A,#0xFE
+00:8AE4  f0         MOVX @DPTR,A
+00:8AE5  90ff54     MOV DPTR,#0xFF54
+00:8AE8  e0         MOVX A,@DPTR
+00:8AE9  4401       ORL A,#0x01
+00:8AEB  f0         MOVX @DPTR,A
+00:8AEC  ec         MOV A,R4
+00:8AED  540f       ANL A,#0x0F
+00:8AEF  ff         MOV R7,A
+00:8AF0  90ff90     MOV DPTR,#0xFF90
+00:8AF3  028b66     LJMP 0x8B66
+00:8AF6  90ff3a     MOV DPTR,#0xFF3A
+00:8AF9  e0         MOVX A,@DPTR
+00:8AFA  4402       ORL A,#0x02
+00:8AFC  f0         MOVX @DPTR,A
+00:8AFD  90ff48     MOV DPTR,#0xFF48
+00:8B00  e0         MOVX A,@DPTR
+00:8B01  4402       ORL A,#0x02
+00:8B03  f0         MOVX @DPTR,A
+00:8B04  90ff53     MOV DPTR,#0xFF53
+00:8B07  e0         MOVX A,@DPTR
+00:8B08  4402       ORL A,#0x02
+00:8B0A  f0         MOVX @DPTR,A
+00:8B0B  90ff4c     MOV DPTR,#0xFF4C
+00:8B0E  127f2d     LCALL 0x7F2D
+00:8B11  90ff4b     MOV DPTR,#0xFF4B
+00:8B14  f0         MOVX @DPTR,A
+00:8B15  90ff49     MOV DPTR,#0xFF49
+00:8B18  e0         MOVX A,@DPTR
+00:8B19  54fd       ANL A,#0xFD
+00:8B1B  f0         MOVX @DPTR,A
+00:8B1C  90ff54     MOV DPTR,#0xFF54
+00:8B1F  e0         MOVX A,@DPTR
+00:8B20  4402       ORL A,#0x02
+00:8B22  f0         MOVX @DPTR,A
+00:8B23  90ff90     MOV DPTR,#0xFF90
+00:8B26  128047     LCALL 0x8047
+00:8B29  90ff92     MOV DPTR,#0xFF92
+00:8B2C  028c3b     LJMP 0x8C3B
+00:8B2F  90ff3a     MOV DPTR,#0xFF3A
+00:8B32  e0         MOVX A,@DPTR
+00:8B33  4404       ORL A,#0x04
+00:8B35  f0         MOVX @DPTR,A
+00:8B36  90ff48     MOV DPTR,#0xFF48
+00:8B39  e0         MOVX A,@DPTR
+00:8B3A  4404       ORL A,#0x04
+00:8B3C  f0         MOVX @DPTR,A
+00:8B3D  90ff53     MOV DPTR,#0xFF53
+00:8B40  e0         MOVX A,@DPTR
+00:8B41  4404       ORL A,#0x04
+00:8B43  f0         MOVX @DPTR,A
+00:8B44  90ff4f     MOV DPTR,#0xFF4F
+00:8B47  128014     LCALL 0x8014
+00:8B4A  127f3b     LCALL 0x7F3B
+00:8B4D  90ff4d     MOV DPTR,#0xFF4D
+00:8B50  f0         MOVX @DPTR,A
+00:8B51  90ff49     MOV DPTR,#0xFF49
+00:8B54  e0         MOVX A,@DPTR
+00:8B55  54fb       ANL A,#0xFB
+00:8B57  f0         MOVX @DPTR,A
+00:8B58  90ff54     MOV DPTR,#0xFF54
+00:8C30 .. 00:8C48 (FF47 write):
+00:8C30  90ff96     MOV DPTR,#0xFF96
+00:8C33  e0         MOVX A,@DPTR
+00:8C34  540f       ANL A,#0x0F
+00:8C36  4f         ORL A,R7
+00:8C37  f0         MOVX @DPTR,A
+00:8C38  90ff98     MOV DPTR,#0xFF98
+00:8C3B  ed         MOV A,R5
+00:8C3C  f0         MOVX @DPTR,A
+00:8C3D  90ff47     MOV DPTR,#0xFF47
+00:8C40  e0         MOVX A,@DPTR
+00:8C41  f0         MOVX @DPTR,A
+00:8C42  22         RET
+00:8C43  90c9aa     MOV DPTR,#0xC9AA
+00:8C46  129b70     LCALL 0x9B70
+00:8C49  129c39     LCALL 0x9C39
+00:8C4C  78b2       MOV R0,#0xB2
+00:8C4E  7cc9       MOV R4,#0xC9
+00:8C50  7a57       MOV R2,#0x57
+00:8C52  795c       MOV R1,#0x5C
+00:8C54  7f0b       MOV R7,#0x0B
+00:8C56  129c40     LCALL 0x9C40
+00:8C59  90d72b     MOV DPTR,#0xD72B
+00:8C5C  e0         MOVX A,@DPTR
+00:8C5D  ff         MOV R7,A
+XREF DPTR=FF47 : 00:8C3D 00:BF90
+XREF DPTR=FF48 : 00:8AFD 00:8B36 00:8B76 00:8BAF 00:8BF8 00:E1B6 00:E1C7 00:E1CF
+XREF DPTR=FF53 : 00:8ACA 00:8B04 00:8B3D 00:8B7D 00:8BB6 00:8BFF 00:BF89
+XREF DPTR=FF54 : 00:8AE5 00:8B1C 00:8B58 00:8B95 00:8BDB 00:8C22
+
+==============================================================================
+M. regmap names for the MCU PWM block
+==============================================================================
+B530	B5	30	DPF_CTRL_0	documented	0x30
+B610	B6	10	MSA_VTTE_0	documented	0x00
+FF3A	FF	3A	PWM_CK_SEL	documented	0x40
+FF47	FF	47	PWM_VS_CTRL	documented	0x00
+FF48	FF	48	PWM_EN	documented	0x00
+FF49	FF	49	PWM_CK	documented	0x00
+FF4A	FF	4A	PWM0H_DUT	documented	0x00
+FF4B	FF	4B	PWM1H_DUT	documented	0x00
+FF4C	FF	4C	PWM01L_DUT	documented	0x00
+FF4D	FF	4D	PWM2H_DUT	documented	0x00
+FF4E	FF	4E	PWM3H_DUT	documented	0x00
+FF4F	FF	4F	PWM23L_DUT	documented	0x00
+FF50	FF	50	PWM4H_DUT	documented	0x00
+FF51	FF	51	PWM5H_DUT	documented	0x00
+FF52	FF	52	PWM45L_DUT	documented	0x00
+FF53	FF	53	PWM_DUT_TYPE	documented	0x00
+FF54	FF	54	PWM_CNT_MODE	documented	0x00
+FF90	FF	90	PWM01_TOTALCNT_MSB	documented	0x00
+FF92	FF	92	PWM1_TOTALCNT_LSB	documented	0x00
+FF93	FF	93	PWM23_TOTALCNT_MSB	documented	0x00
+FF95	FF	95	PWM3_TOTALCNT_LSB	documented	0x00
+FF96	FF	96	PWM45_TOTALCNT_MSB	documented	0x00
+
+==============================================================================
+N. 0F:8EF4 clears B530.disp_en and B51E bit7 on item change
+==============================================================================
+0F:8EE4  90c9e1     MOV DPTR,#0xC9E1
+0F:8EE7  126471     LCALL 0x6471
+0F:8EEA  e4         CLR A
+0F:8EEB  ff         MOV R7,A
+0F:8EEC  1213cd     LCALL 0x13CD
+0F:8EEF  90c9e4     MOV DPTR,#0xC9E4
+0F:8EF2  ef         MOV A,R7
+0F:8EF3  f0         MOVX @DPTR,A
+0F:8EF4  90b530     MOV DPTR,#0xB530
+0F:8EF7  e0         MOVX A,@DPTR
+0F:8EF8  547f       ANL A,#0x7F
+0F:8EFA  f0         MOVX @DPTR,A
+0F:8EFB  90b51e     MOV DPTR,#0xB51E
+0F:8EFE  12658a     LCALL 0x658A
+0F:8F01  e0         MOVX A,@DPTR
+0F:8F02  547f       ANL A,#0x7F
+0F:8F04  f0         MOVX @DPTR,A
+0F:8F05  1290b7     LCALL 0x90B7
+0F:8F08  4009       JC 0x8F13
+0F:8F0A  90c9e1     MOV DPTR,#0xC9E1
+0F:8F0D  12631e     LCALL 0x631E
+0F:8F10  128429     LCALL 0x8429
+0F:8F13  1290b7     LCALL 0x90B7
+0F:8F16  5003       JNC 0x8F1B
+0F:8F18  028fe7     LJMP 0x8FE7
+0F:8F1B  90c9e4     MOV DPTR,#0xC9E4
+0F:8F1E  e0         MOVX A,@DPTR
+0F:8F1F  ff         MOV R7,A
+0F:8F20  1218b3     LCALL 0x18B3
+0F:8F23  e4         CLR A
+0F:8F24  fc         MOV R4,A
+0F:8F25  fd         MOV R5,A
+0F:8F26  7bc8       MOV R3,#0xC8
+0F:8F28  1265c8     LCALL 0x65C8
+
+==============================================================================
+O. D11E xref census: bit0 is read-only, bits 1/5/6/7 have writers
+==============================================================================
+all MOV DPTR,#0xD11E sites and the next 4 bytes:
+   00:5AFA  90 d1 1e e0 54 fd f0 7f
+   00:F166  90 d1 1e e0 ff 13 13 54
+   00:FB67  90 d1 1e e0 54 01 ff 22
+   03:5B3C  90 d1 1e e0 7e 00 30 e0
+   03:5B6B  90 d1 1e e0 7e 00 30 e0
+   03:5B86  90 d1 1e e0 c3 13 7e 00
+   03:5D4E  90 d1 1e e0 13 13 54 3f
+   03:5DF7  90 d1 1e 12 6e d1 7e 00
+   03:5F2A  90 d1 1e e0 c4 54 0f 7e
+   03:6023  90 d1 1e e0 c4 13 54 07
+   03:6076  90 d1 1e e0 c4 13 13 54
+   03:698A  90 d1 1e e0 c4 13 13 13
+   03:8665  90 d1 1e e0 54 df 4f 80
+   03:9207  90 d1 1e e0 30 e0 1b 12
+   03:9E38  90 d1 1e e0 13 13 54 3f
+   03:9F17  90 d1 1e e0 30 e0 46 7f
+   03:E072  90 d1 1e e0 54 7f 4f f0
+   05:D52B  90 d1 1e e0 20 e0 07 12
+   05:D55A  90 d1 1e e0 20 e0 0c 12
+   08:7311  90 d1 1e e0 20 e0 31 02
+   08:7340  90 d1 1e e0 20 e0 02 80
+   08:735F  90 d1 1e e0 20 e0 02 80
+   08:7382  90 d1 1e e0 20 e0 07 12
+   08:7412  90 d1 1e e0 20 e0 31 02
+   08:7441  90 d1 1e e0 20 e0 02 80
+   08:7464  90 d1 1e e0 20 e0 02 80
+   08:7495  90 d1 1e e0 20 e0 0c 12
+   0B:FE7C  90 d1 1e e0 ff 13 13 54
+   0D:E484  90 d1 1e e0 54 fb f0 12
+   0D:FD4A  90 d1 1e e0 ff c4 54 0f
+   10:E6DA  90 d1 1e e0 ff c4 13 13
+   11:FA91  90 d1 1e e0 ff c4 54 0f
+   11:FB45  90 d1 1e e0 c4 54 0f 20
+   13:605C  90 d1 1e 12 a2 56 02 61
+   13:644D  90 d1 1e e0 54 01 90 ce
+   13:663F  90 d1 1e e0 fe c4 13 13
+   13:70D6  90 d1 1e e0 54 7f f0 80
+   13:70E3  90 d1 1e e0 44 80 f0 7d
+   13:919A  90 d1 1e e0 ff c4 13 13
+   13:9240  90 d1 1e e0 c4 13 13 54
+   13:AD50  90 d1 1e e0 ff c4 13 54
+   13:E788  90 d1 1e e0 c4 54 0f 20
+   13:E913  90 d1 1e e0 ff c4 13 54
+   13:E93E  90 d1 1e e0 44 20 12 92
+   13:F86E  90 d1 1e e0 ff 13 13 54
+   14:710D  90 d1 1e e0 54 fb f0 12
+   14:841B  90 d1 1e e0 ff 13 13 54
+   14:85FC  90 d1 1e e0 ff 13 13 13
+   14:9DB4  90 d1 1e e0 fd 54 01 6f
+   14:9E0F  90 d1 1e e0 13 13 13 54
+   14:A5C6  90 d1 1e e0 fd 13 13 54
+   14:AD3A  90 d1 1e e0 fd c3 13 54
+   14:B114  90 d1 1e e0 ff c4 54 0f
+   14:B3DB  90 d1 1e e0 fd 13 13 13
+   14:B9FB  90 d1 1e e0 44 80 f0 a3
+   14:BA5A  90 d1 1e 60 06 e0 44 10
+   14:BBD1  90 d1 1e e0 c3 13 20 e0
+   14:BBE2  90 d1 1e 60 06 e0 44 40
+
+==============================================================================
+P. the FreeSync-gated call sites, first instructions each
+==============================================================================
+--- 03:5ADB  (item write 0x07 / INC A)
+03:5ADB  126854     LCALL 0x6854
+03:5ADE  90d120     MOV DPTR,#0xD120
+03:5AE1  e0         MOVX A,@DPTR
+03:5AE2  ff         MOV R7,A
+03:5AE3  e4         CLR A
+03:5AE4  126813     LCALL 0x6813
+03:5AE7  90d143     MOV DPTR,#0xD143
+03:5AEA  e0         MOVX A,@DPTR
+03:5AEB  700d       JNZ 0x5AFA
+03:5AED  122d41     LCALL 0x2D41
+03:5AF0  4008       JC 0x5AFA
+03:5AF2  126bd7     LCALL 0x6BD7
+03:5AF5  7407       MOV A,#0x07
+03:5AF7  f0         MOVX @DPTR,A
+03:5AF8  8005       SJMP 0x5AFF
+03:5AFA  126bd7     LCALL 0x6BD7
+03:5AFD  04         INC A
+03:5AFE  f0         MOVX @DPTR,A
+03:5AFF  e4         CLR A
+03:5B00  90d35d     MOV DPTR,#0xD35D
+--- 03:825F  (C9E9 = carry)
+03:825F  12847a     LCALL 0x847A
+03:8262  122d41     LCALL 0x2D41
+03:8265  e4         CLR A
+03:8266  33         RLC A
+03:8267  90c9e9     MOV DPTR,#0xC9E9
+03:826A  f0         MOVX @DPTR,A
+03:826B  12691c     LCALL 0x691C
+03:826E  7482       MOV A,#0x82
+03:8270  f0         MOVX @DPTR,A
+03:8271  90c9ea     MOV DPTR,#0xC9EA
+03:8274  028428     LJMP 0x8428
+03:8277  122bc1     LCALL 0x2BC1
+03:827A  4003       JC 0x827F
+03:827C  02836b     LJMP 0x836B
+03:827F  128496     LCALL 0x8496
+03:8282  1227bf     LCALL 0x27BF
+03:8285  bf0107     CJNE R7,#0x01,0x828F
+03:8288  126733     LCALL 0x6733
+03:828B  74b7       MOV A,#0xB7
+03:828D  803b       SJMP 0x82CA
+--- 0D:FE25  (3-byte constant select)
+0D:FE25  122d41     LCALL 0x2D41
+0D:FE28  5005       JNC 0xFE2F
+0D:FE2A  90595c     MOV DPTR,#0x595C
+0D:FE2D  8003       SJMP 0xFE32
+0D:FE2F  905959     MOV DPTR,#0x5959
+0D:FE32  12e973     LCALL 0xE973
+0D:FE35  22         RET
+0D:FE36  90d146     MOV DPTR,#0xD146
+0D:FE39  e0         MOVX A,@DPTR
+0D:FE3A  13         RRC A
+0D:FE3B  13         RRC A
+0D:FE3C  543f       ANL A,#0x3F
+0D:FE3E  30e003     JNB ACC.0,0xFE44
+0D:FE41  7f01       MOV R7,#0x01
+0D:FE43  22         RET
+0D:FE44  7f00       MOV R7,#0x00
+0D:FE46  22         RET
+0D:FE47  12fe9e     LCALL 0xFE9E
+0D:FE4A  6006       JZ 0xFE52
+0D:FE4C  04         INC A
+--- 14:6598  (D120 = 0 when active)
+14:6598  7b01       MOV R3,#0x01
+14:659A  7ac9       MOV R2,#0xC9
+14:659C  79ac       MOV R1,#0xAC
+14:659E  122d47     LCALL 0x2D47
+14:65A1  122d41     LCALL 0x2D41
+14:65A4  500c       JNC 0x65B2
+14:65A6  90d120     MOV DPTR,#0xD120
+14:65A9  e0         MOVX A,@DPTR
+14:65AA  9401       SUBB A,#0x01
+14:65AC  4004       JC 0x65B2
+14:65AE  e4         CLR A
+14:65AF  f0         MOVX @DPTR,A
+14:65B0  801d       SJMP 0x65CF
+14:65B2  90c9a5     MOV DPTR,#0xC9A5
+14:65B5  e0         MOVX A,@DPTR
+14:65B6  ff         MOV R7,A
+14:65B7  6006       JZ 0x65BF
+14:65B9  6410       XRL A,#0x10
+14:65BB  6002       JZ 0x65BF
+14:65BD  8010       SJMP 0x65CF
+--- 14:7170  (D0E9 bit1 / bit0)
+14:7170  90c9a3     MOV DPTR,#0xC9A3
+14:7173  e0         MOVX A,@DPTR
+14:7174  ff         MOV R7,A
+14:7175  90d0e9     MOV DPTR,#0xD0E9
+14:7178  e0         MOVX A,@DPTR
+14:7179  5401       ANL A,#0x01
+14:717B  6f         XRL A,R7
+14:717C  603e       JZ 0x71BC
+14:717E  122d41     LCALL 0x2D41
+14:7181  5015       JNC 0x7198
+14:7183  90d143     MOV DPTR,#0xD143
+14:7186  e0         MOVX A,@DPTR
+14:7187  700f       JNZ 0x7198
+14:7189  90d0e9     MOV DPTR,#0xD0E9
+14:718C  e0         MOVX A,@DPTR
+14:718D  30e008     JNB ACC.0,0x7198
+14:7190  12847c     LCALL 0x847C
+14:7193  4402       ORL A,#0x02
+14:7195  f0         MOVX @DPTR,A
+14:7196  8006       SJMP 0x719E
+--- 14:85FC  (blocks when active)
+14:85FC  90d11e     MOV DPTR,#0xD11E
+14:85FF  e0         MOVX A,@DPTR
+14:8600  ff         MOV R7,A
+14:8601  13         RRC A
+14:8602  13         RRC A
+14:8603  13         RRC A
+14:8604  541f       ANL A,#0x1F
+14:8606  30e00b     JNB ACC.0,0x8614
+14:8609  90d120     MOV DPTR,#0xD120
+14:860C  e0         MOVX A,@DPTR
+14:860D  7005       JNZ 0x8614
+14:860F  122d41     LCALL 0x2D41
+14:8612  5003       JNC 0x8617
+14:8614  7f00       MOV R7,#0x00
+14:8616  22         RET
+14:8617  90d143     MOV DPTR,#0xD143
+14:861A  e0         MOVX A,@DPTR
+14:861B  6003       JZ 0x8620
+14:861D  7f00       MOV R7,#0x00
+14:861F  22         RET
+--- 14:A118  (D0E9 bit1 / bit0)
+14:A118  01ec       AJMP 0xA0EC
+14:A11A  604d       JZ 0xA169
+14:A11C  ed         MOV A,R5
+14:A11D  5401       ANL A,#0x01
+14:A11F  fe         MOV R6,A
+14:A120  ef         MOV A,R7
+14:A121  54fe       ANL A,#0xFE
+14:A123  4e         ORL A,R6
+14:A124  f0         MOVX @DPTR,A
+14:A125  122d41     LCALL 0x2D41
+14:A128  5015       JNC 0xA13F
+14:A12A  90d143     MOV DPTR,#0xD143
+14:A12D  e0         MOVX A,@DPTR
+14:A12E  700f       JNZ 0xA13F
+14:A130  90d0e9     MOV DPTR,#0xD0E9
+14:A133  e0         MOVX A,@DPTR
+14:A134  30e008     JNB ACC.0,0xA13F
+14:A137  12847c     LCALL 0x847C
+14:A13A  4402       ORL A,#0x02
+14:A13C  f0         MOVX @DPTR,A
+--- 14:AD91  (returns 2)
+14:AD91  90d132     MOV DPTR,#0xD132
+14:AD94  e0         MOVX A,@DPTR
+14:AD95  5403       ANL A,#0x03
+14:AD97  fe         MOV R6,A
+14:AD98  be0103     CJNE R6,#0x01,0xAD9E
+14:AD9B  7f01       MOV R7,#0x01
+14:AD9D  22         RET
+14:AD9E  be020d     CJNE R6,#0x02,0xADAE
+14:ADA1  122d41     LCALL 0x2D41
+14:ADA4  5008       JNC 0xADAE
+14:ADA6  122d6b     LCALL 0x2D6B
+14:ADA9  5003       JNC 0xADAE
+14:ADAB  7f02       MOV R7,#0x02
+14:ADAD  22         RET
+14:ADAE  7f00       MOV R7,#0x00
+14:ADB0  22         RET
+14:ADB1  90d12e     MOV DPTR,#0xD12E
+14:ADB4  e0         MOVX A,@DPTR
+14:ADB5  6f         XRL A,R7
+14:ADB6  7001       JNZ 0xADB9
+--- 14:BDE1  (returns 0x23)
+14:BDE1  122d41     LCALL 0x2D41
+14:BDE4  5003       JNC 0xBDE9
+14:BDE6  7f23       MOV R7,#0x23
+14:BDE8  22         RET
+14:BDE9  90d133     MOV DPTR,#0xD133
+14:BDEC  e0         MOVX A,@DPTR
+14:BDED  547f       ANL A,#0x7F
+14:BDEF  ff         MOV R7,A
+14:BDF0  22         RET
+14:BDF1  122d41     LCALL 0x2D41
+14:BDF4  5003       JNC 0xBDF9
+14:BDF6  7f1e       MOV R7,#0x1E
+14:BDF8  22         RET
+14:BDF9  90d134     MOV DPTR,#0xD134
+14:BDFC  e0         MOVX A,@DPTR
+14:BDFD  547f       ANL A,#0x7F
+14:BDFF  ff         MOV R7,A
+14:BE00  22         RET
+14:BE01  7843       MOV R0,#0x43
+14:BE03  7cd1       MOV R4,#0xD1
+--- 14:BDF1  (returns 0x1E)
+14:BDF1  122d41     LCALL 0x2D41
+14:BDF4  5003       JNC 0xBDF9
+14:BDF6  7f1e       MOV R7,#0x1E
+14:BDF8  22         RET
+14:BDF9  90d134     MOV DPTR,#0xD134
+14:BDFC  e0         MOVX A,@DPTR
+14:BDFD  547f       ANL A,#0x7F
+14:BDFF  ff         MOV R7,A
+14:BE00  22         RET
+14:BE01  7843       MOV R0,#0x43
+14:BE03  7cd1       MOV R4,#0xD1
+14:BE05  7a57       MOV R2,#0x57
+14:BE07  7917       MOV R1,#0x17
+14:BE09  7f12       MOV R7,#0x12
+14:BE0B  1280cb     LCALL 0x80CB
+14:BE0E  02bf26     LJMP 0xBF26
+14:BE11  e4         CLR A
+14:BE12  90c9c4     MOV DPTR,#0xC9C4
+14:BE15  f0         MOVX @DPTR,A
+14:BE16  a3         INC DPTR
